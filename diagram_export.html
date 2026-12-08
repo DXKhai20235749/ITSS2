@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVP(Phase1) 画面遷移図 - チーム：アウラ (Challenge 1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+    body { font-family: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif; background: #F8FAFC; color: #0F172A; }
+  </style>
+</head>
+<body class="p-8 min-h-screen flex flex-col items-center justify-center">
+
+  <div class="max-w-5xl w-full bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+    
+    <div class="border-b border-slate-200 pb-4 mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">
+          MVP (Phase 1) 画面遷移図 — 課題①の解決策 (Team Aura)
+        </h1>
+        <p class="text-sm text-slate-500 mt-1">
+          Sơ đồ chuyển màn hình 4 bước dành riêng cho Giải pháp của Thách thức ①
+        </p>
+      </div>
+      <span class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+        MVP(Phase1)画面遷移図_木1_アウラ.jpg
+      </span>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex justify-center">
+      <div class="mermaid">
+flowchart LR
+    S1["<b>ホームページ</b><br/>Trang chủ<br/>（課題①の解決策スタート）"]
+    S2["<b>目標・学習時間の選択画面</b><br/>Màn hình chọn mục tiêu<br/>& thời gian học"]
+    S3["<b>短い実践課題の画面</b><br/>Màn hình nhiệm vụ thực hành<br/>ngắn hạn（3〜5日のミニタスク）"]
+    S4["<b>成長フィードバック・進歩可視化画面</b><br/>Màn hình phản hồi & biểu đồ<br/>tiến bộ cá nhân（昨日 vs 今日の比較）"]
+
+    S1 -->|"Lập lộ trình"| S2
+    S1 -.->|"Xem lại tiến độ"| S4
+    S2 -->|"Chọn kỹ năng & thời gian"| S3
+    S3 -->|"Nộp kết quả"| S4
+
+    style S1 fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px,color:#000
+    style S2 fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px,color:#000
+    style S3 fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px,color:#000
+    style S4 fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px,color:#000
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</body>
+</html>
