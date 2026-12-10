@@ -103,6 +103,70 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Visual Hierarchy & Typography System (Linear / Hyperskill / Stripe inspired) */
+    .page-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4F46E5;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .page-h1 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #09090B;
+    }
+    @media (min-width: 640px) {
+      .page-h1 { font-size: 2rem; }
+    }
+    .page-lead {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: #4B5563;
+      margin-top: 6px;
+    }
+    .sec-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-h2 {
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #111827;
+    }
+    .sidebar-h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #09090B;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -414,22 +478,25 @@
         </button>
       </div>
       <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-gray-200">
           <div>
-            <span id="profile-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2">✓ Hồ sơ cá nhân & Mini-CV</span>
-            <h1 id="profile-title" class="text-2xl font-bold text-gray-900 tracking-tight">Hồ sơ cá nhân & Thế mạnh (CV)</h1>
-            <p id="profile-sub" class="text-xs text-gray-500 mt-1">Hệ thống tự điền sẵn từ bài chẩn đoán 3 phút. Bạn có thể chỉnh sửa lại và bổ sung kỹ năng / dự án để đối chiếu JD chuẩn xác hơn.</p>
+            <span id="profile-badge" class="page-kicker">Hồ sơ cá nhân & Mini-CV</span>
+            <h1 id="profile-title" class="page-h1">Hồ sơ cá nhân & Thế mạnh (CV)</h1>
+            <p id="profile-sub" class="page-lead">Hệ thống tự điền sẵn từ bài chẩn đoán 3 phút. Bạn có thể chỉnh sửa lại và bổ sung kỹ năng / dự án để đối chiếu JD chuẩn xác hơn.</p>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <button type="button" onclick="retakeSurvey()" id="btn-profile-retake" class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-semibold text-gray-700 cursor-pointer">Làm lại chẩn đoán 3 phút</button>
+            <button type="button" onclick="retakeSurvey()" id="btn-profile-retake" class="px-3.5 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 cursor-pointer">Làm lại chẩn đoán 3 phút</button>
           </div>
         </div>
 
         <!-- Part 1: Editable Personal / CV Info -->
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h2 id="cv-info-heading" class="text-sm font-bold text-gray-900">1. Thông tin cá nhân & Kỹ năng hiện có (Mini-CV)</h2>
-            <span id="cv-save-status" class="hidden text-xs font-semibold text-emerald-600">✓ Đã lưu hồ sơ</span>
+            <div class="sec-title-row">
+              <span class="sec-step-badge">1</span>
+              <h2 id="cv-info-heading" class="sec-h2">Thông tin cá nhân & Kỹ năng hiện có (Mini-CV)</h2>
+            </div>
+            <span id="cv-save-status" class="hidden text-xs font-bold text-emerald-600">✓ Đã lưu hồ sơ</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -438,16 +505,43 @@
               <input id="cv-input-name" type="text" placeholder="Nguyễn Minh Anh" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
             </div>
             <div>
-              <label id="cv-lbl-edu" for="cv-input-edu" class="block text-xs font-semibold text-gray-700 mb-1">Trường / Năm học & Chuyên ngành</label>
-              <input id="cv-input-edu" type="text" placeholder="ĐH Bách khoa Hà Nội — Năm 3 CNTT" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
-            </div>
-            <div>
-              <label id="cv-lbl-role" for="cv-input-role" class="block text-xs font-semibold text-gray-700 mb-1">Vị trí ứng tuyển mục tiêu</label>
-              <input id="cv-input-role" type="text" placeholder="Backend / Security / AI Intern" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
-            </div>
-            <div>
               <label id="cv-lbl-links" for="cv-input-links" class="block text-xs font-semibold text-gray-700 mb-1">Link GitHub / Portfolio / LinkedIn</label>
               <input id="cv-input-links" type="text" placeholder="https://github.com/username" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+            </div>
+
+            <!-- Searchable Northern Vietnam University Combobox -->
+            <div class="relative">
+              <label id="cv-lbl-school" for="cv-input-school" class="block text-xs font-semibold text-gray-700 mb-1">Trường đại học / Học viện (gõ để tìm & chọn)</label>
+              <input id="cv-input-school" type="text" autocomplete="off" onfocus="openCombobox('school')" oninput="filterCombobox('school')" onblur="closeComboboxDelayed('school')" placeholder="Gõ tên trường (VD: Bách khoa, HUST, UET, PTIT, FPT...)" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+              <div id="cv-school-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-gray-200 rounded-xl shadow-lg divide-y divide-gray-100"></div>
+            </div>
+
+            <!-- Academic Year + Major -->
+            <div class="grid grid-cols-12 gap-2.5">
+              <div class="col-span-5">
+                <label id="cv-lbl-year" for="cv-input-year" class="block text-xs font-semibold text-gray-700 mb-1">Năm học</label>
+                <select id="cv-input-year" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm focus:outline-none focus:border-indigo-600">
+                  <option value="">-- Chọn --</option>
+                  <option value="Năm 1">Năm 1</option>
+                  <option value="Năm 2">Năm 2</option>
+                  <option value="Năm 3">Năm 3</option>
+                  <option value="Năm 4">Năm 4</option>
+                  <option value="Năm 5">Năm 5</option>
+                  <option value="Đã tốt nghiệp">Đã tốt nghiệp</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+              <div class="col-span-7">
+                <label id="cv-lbl-major" for="cv-input-major" class="block text-xs font-semibold text-gray-700 mb-1">Chuyên ngành</label>
+                <input id="cv-input-major" type="text" placeholder="VD: CNTT Việt–Nhật, KHMT, KTPM..." class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+              </div>
+            </div>
+
+            <!-- Searchable Target Role Combobox (spans full width on sm+ for readability) -->
+            <div class="relative sm:col-span-2">
+              <label id="cv-lbl-role" for="cv-input-role" class="block text-xs font-semibold text-gray-700 mb-1">Vị trí ứng tuyển mục tiêu (gõ để tìm & chọn hoặc tự nhập)</label>
+              <input id="cv-input-role" type="text" autocomplete="off" onfocus="openCombobox('role')" oninput="filterCombobox('role')" onblur="closeComboboxDelayed('role')" placeholder="Gõ vị trí (VD: Backend Intern, AI Lead, QA/Tester, An ninh mạng...)" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-indigo-600">
+              <div id="cv-role-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-gray-200 rounded-xl shadow-lg divide-y divide-gray-100"></div>
             </div>
           </div>
 
@@ -470,21 +564,29 @@
         </div>
 
         <!-- Part 2: Auto-filled & Editable Strengths (3) + Core Values (2) -->
-        <div class="pt-4 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-indigo-50/40 border border-indigo-100 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 id="profile-str-heading" class="text-xs font-bold uppercase tracking-wider text-indigo-700">2. Điểm mạnh nổi bật (chọn tối đa 3)</h2>
-              <span id="profile-str-count" class="text-[11px] font-semibold text-indigo-600">3/3</span>
+        <div class="pt-5 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-xl bg-indigo-50/40 border border-indigo-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="sec-title-row">
+                <span class="sec-step-badge">2</span>
+                <h2 id="profile-str-heading" class="text-[15px] font-extrabold text-indigo-950">Điểm mạnh nổi bật (tối đa 3)</h2>
+              </div>
+              <span id="profile-str-count" class="text-xs font-bold text-indigo-700 bg-white px-2 py-0.5 rounded-md border border-indigo-200">0/3</span>
             </div>
             <div id="profile-strengths-list" class="flex flex-wrap gap-2"></div>
+            <input id="profile-str-other" type="text" placeholder="Khác (tự điền điểm mạnh của bạn)..." class="w-full rounded-lg border border-indigo-200/80 bg-white px-3 py-2 text-xs focus:outline-none focus:border-indigo-600">
           </div>
 
-          <div class="p-4 rounded-xl bg-emerald-50/40 border border-emerald-100 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 id="profile-val-heading" class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Giá trị cốt lõi (chọn tối đa 2)</h2>
-              <span id="profile-val-count" class="text-[11px] font-semibold text-emerald-700">2/2</span>
+          <div class="p-5 rounded-xl bg-emerald-50/40 border border-emerald-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="sec-title-row">
+                <span class="sec-step-badge" style="background:#059669;">3</span>
+                <h2 id="profile-val-heading" class="text-[15px] font-extrabold text-emerald-950">Giá trị cốt lõi (tối đa 2)</h2>
+              </div>
+              <span id="profile-val-count" class="text-xs font-bold text-emerald-700 bg-white px-2 py-0.5 rounded-md border border-emerald-200">0/2</span>
             </div>
             <div id="profile-values-list" class="flex flex-wrap gap-2"></div>
+            <input id="profile-val-other" type="text" placeholder="Khác (tự điền giá trị cốt lõi của bạn)..." class="w-full rounded-lg border border-emerald-200/80 bg-white px-3 py-2 text-xs focus:outline-none focus:border-emerald-600">
           </div>
         </div>
 
@@ -513,16 +615,17 @@
 
     <!-- SCREEN 3 (PHASE 2): MA TRẬN ĐỘ PHÙ HỢP JD & PANEL MATCH REASON + CUSTOM COMPANY JD -->
     <section id="screen-jd" class="hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-gray-200">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-gray-200">
         <div>
-          <h1 id="jd-title" class="text-2xl font-bold text-gray-900 tracking-tight">Ma trận độ phù hợp JD thực tập IT</h1>
-          <p id="jd-sub" class="text-sm text-gray-500 mt-1">Đối chiếu Mini-CV & hồ sơ cá nhân với JD mẫu hoặc tự dán JD công ty bạn sắp ứng tuyển / phỏng vấn.</p>
+          <span id="kicker-jd" class="page-kicker">Bước 1 / 4 · Đối chiếu JD</span>
+          <h1 id="jd-title" class="page-h1">Ma trận độ phù hợp JD thực tập IT</h1>
+          <p id="jd-sub" class="page-lead">Chọn 1 vị trí bên trái để xem lý do khớp & kỹ năng thiếu, hoặc dán JD công ty bạn sắp ứng tuyển.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <button type="button" onclick="toggleCustomJdForm()" id="btn-toggle-custom-jd" class="px-3.5 py-2 rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-semibold cursor-pointer transition-colors">
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto shrink-0">
+          <button type="button" onclick="toggleCustomJdForm()" id="btn-toggle-custom-jd" class="px-4 py-2.5 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-bold shadow-xs cursor-pointer transition-colors">
             ＋ Nhập JD công ty muốn ứng tuyển
           </button>
-          <button type="button" onclick="openProfileOrSurvey()" id="btn-jd-profile" class="px-3 py-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 cursor-pointer transition-colors">
+          <button type="button" onclick="openProfileOrSurvey()" id="btn-jd-profile" class="px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 cursor-pointer transition-colors">
             Hồ sơ cá nhân / CV
           </button>
         </div>
@@ -601,8 +704,9 @@
           <span id="select-top-back-lbl">Quay lại</span>
         </button>
         <div>
-          <h1 id="select-title" class="text-2xl font-bold text-gray-900 tracking-tight">Mục tiêu & Thời gian học</h1>
-          <p id="select-subtitle" class="text-sm text-gray-500 mt-1">Chọn vị trí mục tiêu, kỹ năng ưu tiên và quỹ thời gian rảnh của bạn.</p>
+          <span id="kicker-select" class="page-kicker">Bước 2 / 4 · Lộ trình & Thời gian</span>
+          <h1 id="select-title" class="page-h1">Mục tiêu & Thời gian học</h1>
+          <p id="select-subtitle" class="page-lead">Chọn vị trí mục tiêu, kỹ năng ưu tiên trên sơ đồ lộ trình và quỹ thời gian rảnh của bạn.</p>
         </div>
       </div>
 
@@ -632,8 +736,11 @@
           <!-- 1. Career Goal (Hidden when activeJdContext is active to prevent mismatched data) -->
           <div id="select-career-section" class="p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="select-lbl-goal" class="text-sm font-bold text-gray-900">1. Mục tiêu nghề nghiệp IT (10 ngành)</h2>
-              <button type="button" onclick="retakeSurvey()" id="btn-retake-survey" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer">Làm lại chẩn đoán 3 phút</button>
+              <div class="sec-title-row">
+                <span class="sec-step-badge">1</span>
+                <h2 id="select-lbl-goal" class="sec-h2">Chọn mục tiêu nghề nghiệp IT (10 ngành)</h2>
+              </div>
+              <button type="button" onclick="retakeSurvey()" id="btn-retake-survey" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">Làm lại chẩn đoán 3 phút</button>
             </div>
 
             <!-- Filter Bar: Industry Select + Search -->
@@ -651,12 +758,15 @@
 
           <!-- 2. Interactive Mindmap Roadmap (Career Positions on Spine + Branching Skills) -->
           <div id="select-roadmap-section" class="p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 id="roadmap-heading" class="text-sm font-bold text-gray-900">2. Sơ đồ lộ trình (Mindmap Roadmap) & Chọn kỹ năng ưu tiên</h2>
-                <p id="roadmap-sub" class="text-xs text-gray-500 mt-0.5">Các vị trí nghề nghiệp ở trục giữa, nhánh kỹ năng tỏa 2 bên theo thứ tự học. Bấm vào kỹ năng trên sơ đồ để chọn học.</p>
+                <div class="sec-title-row">
+                  <span class="sec-step-badge">2</span>
+                  <h2 id="roadmap-heading" class="sec-h2">Sơ đồ lộ trình (Mindmap) & Chọn kỹ năng ưu tiên</h2>
+                </div>
+                <p id="roadmap-sub" class="text-xs text-gray-500 mt-1.5 pl-9">Các vị trí nghề nghiệp ở trục giữa, nhánh kỹ năng tỏa 2 bên theo thứ tự học. Bấm trực tiếp vào kỹ năng trên sơ đồ để chọn học.</p>
               </div>
-              <span id="roadmap-overall-badge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">0 / 0 hoàn thành</span>
+              <span id="roadmap-overall-badge" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg shrink-0">0 / 0 hoàn thành</span>
             </div>
             <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
               <div id="roadmap-overall-bar" class="h-full bg-[#6366F1] rounded-full transition-all duration-300" style="width: 0%;"></div>
@@ -670,8 +780,11 @@
           <!-- 3. Weekly Study Time -->
           <div class="p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h2 id="select-lbl-time" class="text-sm font-bold text-gray-900">3. Thời gian rảnh mỗi tuần</h2>
-              <span id="time-badge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">6 giờ / tuần → Nhiệm vụ 4 ngày</span>
+              <div class="sec-title-row">
+                <span class="sec-step-badge">3</span>
+                <h2 id="select-lbl-time" class="sec-h2">Thời gian rảnh mỗi tuần</h2>
+              </div>
+              <span id="time-badge" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg">6 giờ / tuần → Nhiệm vụ 4 ngày</span>
             </div>
 
             <input id="time-slider" type="range" min="2" max="18" value="6" step="1" oninput="updateStudyHours(this.value)" class="w-full cursor-pointer">
@@ -691,8 +804,8 @@
         </div>
 
         <!-- Right 4 cols: Summary Sidebar -->
-        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white border border-gray-200 rounded-xl p-6 space-y-5">
-          <h3 id="sum-title" class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100">Tóm tắt lộ trình</h3>
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white border-2 border-indigo-100 rounded-2xl p-6 shadow-xs space-y-5">
+          <h3 id="sum-title" class="sidebar-h3 pb-3 border-b border-gray-100">Tóm tắt lộ trình</h3>
 
           <dl class="space-y-4 text-sm">
             <div>
@@ -735,17 +848,18 @@
           <span id="task-top-back-lbl">Quay lại Lộ trình</span>
         </button>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600 mb-1">
+            <span id="kicker-task" class="page-kicker">Bước 3 / 4 · Thực hành 3–5 ngày</span>
+            <div class="flex items-center gap-2 text-xs font-bold text-indigo-600 mb-1">
               <span id="task-track-pill">—</span>
               <span class="text-gray-300">/</span>
-              <span id="task-duration-text" class="text-gray-500 font-medium">4 ngày • 1.5 giờ/ngày</span>
+              <span id="task-duration-text" class="text-gray-500 font-semibold">4 ngày • 1.5 giờ/ngày</span>
             </div>
-            <h1 id="task-main-title" class="text-2xl font-bold text-gray-900 tracking-tight">—</h1>
+            <h1 id="task-main-title" class="page-h1">—</h1>
           </div>
 
-          <span id="task-progress-count" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          <span id="task-progress-count" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl self-start sm:self-auto shrink-0">
             0/9 đầu việc • 0/3 mốc đã xác minh
           </span>
         </div>
@@ -754,61 +868,63 @@
           <div id="task-progress-bar" class="h-full bg-[#6366F1] rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
 
-        <!-- 90-Minute Learning Rhythm Bar + Focus Timer -->
-        <div class="bg-white border border-gray-200 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <span id="rhythm-heading" class="font-bold text-gray-800">Nhịp học chuẩn mỗi ngày: 1.5 giờ (90 phút)</span>
-              <span id="rhythm-sub" class="text-[11px] text-gray-500 ml-2 hidden sm:inline">Chia nhỏ để học sâu, không quá tải</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="focus-timer-display" class="font-mono-code font-bold text-xs text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100">90:00</span>
-              <button type="button" id="btn-focus-timer" onclick="toggleFocusTimer()" class="px-2.5 py-1 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-[11px] font-semibold cursor-pointer transition-colors">Bắt đầu</button>
-              <button type="button" onclick="resetFocusTimer()" title="Reset" class="px-2 py-1 rounded-md border border-gray-200 hover:bg-gray-50 text-[11px] text-gray-500 cursor-pointer">↺</button>
-            </div>
+        <!-- Compact 1-Row 90-Minute Rhythm + Focus Timer -->
+        <div class="bg-white border border-gray-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-600">
+            <span id="rhythm-heading" class="font-extrabold text-gray-900">90p/ngày:</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><strong id="rhythm-m1" class="text-gray-900">60p</strong> <span id="rhythm-p1">Thực hành</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><strong id="rhythm-m2" class="text-gray-900">15p</strong> <span id="rhythm-p2">Check</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong id="rhythm-m3" class="text-gray-900">15p</strong> <span id="rhythm-p3">Sửa lỗi</span></span>
+            <span id="rhythm-sub" class="hidden"></span>
           </div>
-          <div class="w-full h-2 rounded-full overflow-hidden flex gap-0.5 bg-gray-100">
-            <div class="bg-indigo-500 h-full" style="width: 66.7%"></div>
-            <div class="bg-amber-400 h-full" style="width: 16.7%"></div>
-            <div class="bg-emerald-500 h-full" style="width: 16.6%"></div>
-          </div>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11.5px] text-gray-600">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><strong id="rhythm-m1" class="text-gray-900">60p</strong> <span id="rhythm-p1">Thực hành 3 bước</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><strong id="rhythm-m2" class="text-gray-900">15p</strong> <span id="rhythm-p2">Concept Check (2 câu/mốc)</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong id="rhythm-m3" class="text-gray-900">15p</strong> <span id="rhythm-p3">Rà soát & sửa lỗi</span></span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="focus-timer-display" class="font-mono-code font-bold text-xs text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100">90:00</span>
+            <button type="button" id="btn-focus-timer" onclick="toggleFocusTimer()" class="px-2.5 py-1 rounded-md bg-gray-900 hover:bg-gray-800 text-white text-[11px] font-semibold cursor-pointer transition-colors">Bắt đầu</button>
+            <button type="button" onclick="resetFocusTimer()" title="Reset" class="px-2 py-1 rounded-md border border-gray-200 hover:bg-gray-50 text-[11px] text-gray-500 cursor-pointer">↺</button>
           </div>
         </div>
       </div>
 
-      <!-- Mission Brief Card (Concrete Scenario + Required Output + Acceptance Criteria) -->
-      <div id="task-mission-brief" class="bg-white border border-indigo-200/80 rounded-xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <div class="space-y-1">
-          <p id="mb-lbl-scenario" class="font-bold text-indigo-700 uppercase tracking-wider text-[10.5px]">Bối cảnh bài toán thực tế</p>
-          <p id="mb-val-scenario" class="text-gray-700 leading-relaxed">—</p>
+      <!-- Compact Collapsible Mission Brief (1-line Goal by default, expand for Output & Criteria) -->
+      <div id="task-mission-brief" class="bg-indigo-50/50 border border-indigo-200/80 rounded-xl px-4 py-3 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="flex-1 min-w-0">
+            <span id="mb-lbl-scenario" class="font-extrabold text-indigo-700 uppercase tracking-wider text-[10.5px] mr-2">Đề bài:</span>
+            <span id="mb-val-scenario" class="text-gray-800 font-medium leading-relaxed">—</span>
+          </div>
+          <button type="button" onclick="toggleMissionDetails()" id="btn-toggle-mb" class="text-[11.5px] font-bold text-indigo-700 hover:underline cursor-pointer shrink-0">Xem đầu ra ▾</button>
         </div>
-        <div class="space-y-1 md:border-l md:border-gray-100 md:pl-4">
-          <p id="mb-lbl-output" class="font-bold text-emerald-700 uppercase tracking-wider text-[10.5px]">Sản phẩm đầu ra bắt buộc</p>
-          <p id="mb-val-output" class="text-gray-700 leading-relaxed">—</p>
-        </div>
-        <div class="space-y-1 md:border-l md:border-gray-100 md:pl-4">
-          <p id="mb-lbl-criteria" class="font-bold text-amber-700 uppercase tracking-wider text-[10.5px]">Tiêu chí đạt chuẩn (≥ 70/100)</p>
-          <p id="mb-val-criteria" class="text-gray-700 leading-relaxed">—</p>
+        <div id="mb-extra-details" class="hidden pt-2.5 border-t border-indigo-200/60 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div>
+            <p id="mb-lbl-output" class="font-extrabold text-emerald-700 uppercase tracking-wider text-[10.5px] mb-0.5">Đầu ra bắt buộc</p>
+            <p id="mb-val-output" class="text-gray-700 leading-relaxed">—</p>
+          </div>
+          <div>
+            <p id="mb-lbl-criteria" class="font-extrabold text-amber-700 uppercase tracking-wider text-[10.5px] mb-0.5">Điều kiện đạt (≥ 70/100)</p>
+            <p id="mb-val-criteria" class="text-gray-700 leading-relaxed">—</p>
+          </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div class="px-6 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2 bg-gray-50/60">
-            <h2 id="task-steps-heading" class="text-sm font-bold text-gray-900">Checklist thực hành 3 giai đoạn</h2>
-            <span id="task-steps-hint" class="text-xs text-gray-500">Xác minh từng giai đoạn để mở khóa giai đoạn tiếp theo</span>
+        <div class="lg:col-span-7 bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+          <div class="px-6 py-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2 bg-gray-50/80">
+            <div class="sec-title-row">
+              <span class="sec-step-badge">1</span>
+              <h2 id="task-steps-heading" class="sec-h2">Checklist thực hành 3 giai đoạn</h2>
+            </div>
+            <span id="task-steps-hint" class="text-xs font-medium text-gray-500">Xác minh từng giai đoạn để mở khóa giai đoạn tiếp theo</span>
           </div>
           <div id="mini-steps-container" class="divide-y divide-gray-200"></div>
         </div>
 
-        <div class="lg:col-span-5 bg-white border border-gray-200 rounded-xl p-6 space-y-5">
-          <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-            <h2 id="task-submit-heading" class="text-sm font-bold text-gray-900">Kiểm soát & Nộp kết quả</h2>
-            <button type="button" onclick="fillSampleSubmission()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+        <div class="lg:col-span-5 bg-white border-2 border-indigo-100 rounded-2xl p-6 shadow-xs space-y-5">
+          <div class="flex items-center justify-between pb-3.5 border-b border-gray-100">
+            <div class="sec-title-row">
+              <span class="sec-step-badge">2</span>
+              <h2 id="task-submit-heading" class="sidebar-h3">Kiểm soát & Nộp kết quả</h2>
+            </div>
+            <button type="button" onclick="fillSampleSubmission()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
               <span id="btn-fill-task-sample">Điền mẫu</span>
             </button>
           </div>
@@ -850,10 +966,11 @@
     <section id="screen-progress" class="hidden fade-in space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-gray-200">
         <div>
-          <h1 id="prog-chart-title" class="text-2xl font-bold text-gray-900 tracking-tight">Biểu đồ tiến bộ cá nhân (Hôm qua vs. Hôm nay)</h1>
-          <p id="prog-core-tag" class="text-sm text-gray-500 mt-1">Chỉ so sánh với chính bạn (Không bảng xếp hạng)</p>
+          <span id="kicker-progress" class="page-kicker">Bước 4 / 4 · Tiến độ & Mở khóa</span>
+          <h1 id="prog-chart-title" class="page-h1">Biểu đồ tiến bộ cá nhân (Hôm qua vs. Hôm nay)</h1>
+          <p id="prog-core-tag" class="page-lead">Chỉ so sánh với chính bạn (Không bảng xếp hạng)</p>
         </div>
-        <span id="prog-delta-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-xs self-start sm:self-auto">+18% hôm nay</span>
+        <span id="prog-delta-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs self-start sm:self-auto shrink-0">+18% hôm nay</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -881,9 +998,9 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-white border border-gray-200 rounded-xl p-6 flex flex-col justify-between space-y-6">
+        <div class="lg:col-span-5 bg-white border-2 border-indigo-100 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-6">
           <div class="space-y-5">
-            <h2 id="prog-fb-heading" class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100">Phản hồi tăng trưởng & Nhiệm vụ kế tiếp</h2>
+            <h2 id="prog-fb-heading" class="sidebar-h3 pb-3 border-b border-gray-100">Phản hồi tăng trưởng & Nhiệm vụ kế tiếp</h2>
 
             <div id="prog-fb-card" class="border-l-4 border-gray-300 bg-gray-50 rounded-r-lg p-4 space-y-2">
               <p id="prog-fb-good-title" class="text-xs font-bold text-gray-800">Chưa có bài thực hành nào được nộp</p>
@@ -918,13 +1035,13 @@
       </div>
 
       <!-- Compact Full-Career Skill Mastery Map (All 8-15 Real Skills) -->
-      <div class="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+      <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-2xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="prog-map-title" class="text-sm font-bold text-gray-900">Tổng quan toàn bộ kỹ năng của ngành</h2>
-            <p id="prog-map-sub" class="text-xs text-gray-500 mt-0.5">Tự động cập nhật khi bạn vượt qua kiểm tra từng nhiệm vụ 3–5 ngày</p>
+            <h2 id="prog-map-title" class="sec-h2">Tổng quan toàn bộ kỹ năng của ngành</h2>
+            <p id="prog-map-sub" class="text-xs text-gray-500 mt-1">Tự động cập nhật khi bạn vượt qua kiểm tra từng nhiệm vụ 3–5 ngày</p>
           </div>
-          <span id="prog-map-ratio" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">0 / 10 kỹ năng</span>
+          <span id="prog-map-ratio" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg">0 / 10 kỹ năng</span>
         </div>
         <div id="prog-skill-map-chips" class="flex flex-wrap gap-2"></div>
         <div id="prog-behavior-log" class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-gray-500"></div>
@@ -1662,7 +1779,9 @@
         completedAt: new Date().toISOString(),
         cv: {
           fullName: existingCv.fullName || (currentUser ? currentUser.name : 'Aura User'),
-          education: existingCv.education || (currentLang === 'jp' ? '情報工学科 3年生' : 'Sinh viên năm 3 — Công nghệ thông tin'),
+          school: existingCv.school || '',
+          year: existingCv.year || 'Năm 3',
+          major: existingCv.major || (currentLang === 'jp' ? '情報工学 (IT)' : 'Công nghệ thông tin'),
           targetRole: existingCv.targetRole || tr(picked.name),
           links: existingCv.links || '',
           existingSkills: existingCv.existingSkills || autoSkills,
@@ -1712,7 +1831,7 @@
     function toggleProfileStrength(key) {
       const p = ensureUserProfile();
       if (p.strengths.includes(key)) {
-        if (p.strengths.length > 1) p.strengths = p.strengths.filter(k => k !== key);
+        p.strengths = p.strengths.filter(k => k !== key);
       } else if (p.strengths.length < 3) {
         p.strengths = [...p.strengths, key];
       } else {
@@ -1724,13 +1843,214 @@
     function toggleProfileValue(key) {
       const p = ensureUserProfile();
       if (p.values.includes(key)) {
-        if (p.values.length > 1) p.values = p.values.filter(k => k !== key);
+        p.values = p.values.filter(k => k !== key);
       } else if (p.values.length < 2) {
         p.values = [...p.values, key];
       } else {
         p.values = [...p.values.slice(1), key];
       }
       renderProfileChips();
+    }
+
+    // ================= SEARCHABLE COMBOBOX DATA: ALL NORTHERN VIETNAM UNIVERSITIES & IT TARGET ROLES =================
+    const NORTHERN_UNIVERSITIES = [
+      // Hà Nội — Khối Kỹ thuật, Công nghệ, Khoa học Tự nhiên
+      "Đại học Bách khoa Hà Nội (HUST)",
+      "Trường Đại học Công nghệ - ĐHQGHN (UET)",
+      "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+      "Trường Đại học FPT Hà Nội (FPTU)",
+      "Trường Đại học Công nghiệp Hà Nội (HaUI)",
+      "Trường Đại học Giao thông Vận tải (UTC)",
+      "Trường Đại học Xây dựng Hà Nội (HUCE)",
+      "Trường Đại học Thủy lợi (TLU)",
+      "Trường Đại học Mỏ - Địa chất (HUMG)",
+      "Trường Đại học Điện lực (EPU)",
+      "Học viện Kỹ thuật Quân sự (MTA / HVKTQS)",
+      "Học viện Kỹ thuật Mật mã (KMA)",
+      "Trường Đại học Khoa học Tự nhiên - ĐHQGHN (HUS)",
+      "Trường Đại học Khoa học và Công nghệ Hà Nội (USTH)",
+      "Trường Đại học Việt Nhật - ĐHQGHN (VJU)",
+      "Trường Đại học Công nghệ Giao thông Vận tải (UTT)",
+      "Trường Đại học Công nghiệp Việt - Hung (VIU)",
+      "Trường Đại học Kiến trúc Hà Nội (HAU)",
+      "Trường Đại học Phenikaa (PKA)",
+      "Trường Đại học VinUni (VinUniversity)",
+      "Trường Đại học CMC (CMC University)",
+      "Trường Đại học Thăng Long (TLU)",
+      "Trường Đại học Đại Nam (DNU)",
+      "Trường Đại học Kinh doanh và Công nghệ Hà Nội (HUBT)",
+      "Trường Đại học Nguyễn Trãi (NTU)",
+      "Trường Đại học Phương Đông (PDU)",
+      "Trường Đại học Đông Đô (HDIU)",
+      "Trường Đại học Thành Đô (TDD)",
+      "Trường Đại học Hòa Bình (HBU)",
+      "Trường Đại học Anh Quốc Việt Nam (BUV)",
+      "Trường Đại học RMIT Việt Nam - Cơ sở Hà Nội",
+      "Trường Đại học Mở Hà Nội (HOU)",
+      "Trường Đại học Hà Nội (HANU)",
+      // Hà Nội — Khối Kinh tế, Luật, Sư phạm, Y Dược, Ngoại giao, Nông lâm
+      "Đại học Kinh tế Quốc dân (NEU)",
+      "Trường Đại học Ngoại thương (FTU)",
+      "Trường Đại học Thương mại (TMU)",
+      "Học viện Tài chính (AOF)",
+      "Học viện Ngân hàng (BA)",
+      "Trường Đại học Kinh tế - ĐHQGHN (UEB)",
+      "Học viện Chính sách và Phát triển (APD)",
+      "Trường Đại học Luật Hà Nội (HLU)",
+      "Trường Đại học Luật - ĐHQGHN (UL)",
+      "Học viện Ngoại giao (DAV)",
+      "Học viện Báo chí và Tuyên truyền (AJC)",
+      "Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN (USSH)",
+      "Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS)",
+      "Trường Đại học Sư phạm Hà Nội (HNUE)",
+      "Trường Đại học Giáo dục - ĐHQGHN (UEd)",
+      "Trường Đại học Y Hà Nội (HMU)",
+      "Trường Đại học Dược Hà Nội (HUP)",
+      "Trường Đại học Y Dược - ĐHQGHN (UMP)",
+      "Học viện Nông nghiệp Việt Nam (VNUA)",
+      "Trường Đại học Lâm nghiệp (VNUF)",
+      "Trường Đại học Tài nguyên và Môi trường Hà Nội (HUNRE)",
+      "Trường Đại học Lao động - Xã hội (ULSA)",
+      "Trường Đại học Công đoàn (TUU)",
+      "Trường Đại học Văn hóa Hà Nội (HUC)",
+      "Trường Đại học Thủ đô Hà Nội (HNMU)",
+      "Học viện Hành chính Quốc gia (NAPA)",
+      "Học viện Phụ nữ Việt Nam (VWA)",
+      "Học viện Thanh thiếu niên Việt Nam (VYA)",
+      "Học viện Quản lý Giáo dục (NAEM)",
+      "Học viện An ninh Nhân dân (T01)",
+      "Học viện Cảnh sát Nhân dân (T02)",
+      // Các tỉnh Miền Bắc (Hải Phòng, Thái Nguyên, Quảng Ninh, Nam Định, Bắc Ninh, Phú Thọ, Hưng Yên, Hải Dương, Vĩnh Phúc, Thái Bình, Ninh Bình, Tây Bắc...)
+      "Trường Đại học Hàng hải Việt Nam (VMU - Hải Phòng)",
+      "Trường Đại học Hải Phòng (DHHP)",
+      "Trường Đại học Y Dược Hải Phòng (HPMU)",
+      "Trường Đại học Quản lý và Công nghệ Hải Phòng (HPU)",
+      "Trường Đại học Công nghệ Thông tin và Truyền thông - ĐH Thái Nguyên (ICTU)",
+      "Trường Đại học Kỹ thuật Công nghiệp - ĐH Thái Nguyên (TNUT)",
+      "Trường Đại học Khoa học - ĐH Thái Nguyên (TNUS)",
+      "Trường Đại học Kinh tế và Quản trị Kinh doanh - ĐH Thái Nguyên (TUEBA)",
+      "Trường Đại học Sư phạm - ĐH Thái Nguyên (TNUE)",
+      "Trường Đại học Y Dược - ĐH Thái Nguyên (TUMP)",
+      "Trường Đại học Nông Lâm - ĐH Thái Nguyên (TUAF)",
+      "Trường Đại học Hạ Long (UHL - Quảng Ninh)",
+      "Trường Đại học Công nghiệp Quảng Ninh (QUI)",
+      "Trường Đại học Sư phạm Kỹ thuật Hưng Yên (UTEHY)",
+      "Trường Đại học Tài chính - Quản trị Kinh doanh (UFBA - Hưng Yên)",
+      "Trường Đại học Chu Văn An (CVAU - Hưng Yên)",
+      "Trường Đại học Kỹ thuật Y tế Hải Dương (HMTU)",
+      "Trường Đại học Hải Dương (UHD)",
+      "Trường Đại học Sao Đỏ (SDU - Hải Dương)",
+      "Trường Đại học Sư phạm Kỹ thuật Nam Định (NUTE)",
+      "Trường Đại học Điều dưỡng Nam Định (NDUN)",
+      "Trường Đại học Lương Thế Vinh (LTVU - Nam Định)",
+      "Trường Đại học Kinh tế - Kỹ thuật Công nghiệp (UNETI - Hà Nội / Nam Định)",
+      "Trường Đại học Hùng Vương (HVU - Phú Thọ)",
+      "Trường Đại học Công nghiệp Việt Trì (VUI - Phú Thọ)",
+      "Trường Đại học Sư phạm Hà Nội 2 (HPU2 - Vĩnh Phúc)",
+      "Trường Đại học Công nghệ Đông Á (EAUT - Bắc Ninh / Hà Nội)",
+      "Trường Đại học Thể dục Thể thao Bắc Ninh (UPES1)",
+      "Trường Đại học Quốc tế Bắc Hà (BHIU - Bắc Ninh)",
+      "Trường Đại học Nông - Lâm Bắc Giang (BAFU)",
+      "Trường Đại học Thái Bình (TBU)",
+      "Trường Đại học Y Dược Thái Bình (TBUMP)",
+      "Trường Đại học Hoa Lư (HLUV - Ninh Bình)",
+      "Trường Đại học Công nghệ và Quản lý Hữu Nghị (UTM)",
+      "Trường Đại học Tây Bắc (TBU - Sơn La)",
+      "Trường Đại học Tân Trào (TTrU - Tuyên Quang)"
+    ];
+
+    const TARGET_ROLE_OPTIONS = [
+      "Backend Developer Intern (Python / Node.js / Java)",
+      "Frontend Developer Intern (React / TypeScript / Vue)",
+      "Fullstack Developer Intern",
+      "AI / Machine Learning Intern",
+      "Data Analyst / Analytics Engineer Intern",
+      "Data Engineer Intern",
+      "QA / Software Tester Intern (Manual & API)",
+      "Automation QA Engineer Intern",
+      "Cybersecurity / SOC Intern",
+      "DevOps / Cloud Engineer Intern",
+      "System Engineer / Linux Admin Intern",
+      "Embedded / IoT Engineer Intern (C/C++)",
+      "Mobile Developer Intern (Android / iOS / Flutter)",
+      "Odoo / ERP Developer Intern",
+      "IT Business Analyst (BA) Intern",
+      "UI/UX Product Designer Intern",
+      "AI Lead",
+      "Kỹ sư phân tích dữ liệu (Analytics Engineer)",
+      "Kỹ sư hệ thống (System Engineer)",
+      "Chuyên viên An ninh mạng",
+      "Kỹ sư Lập trình Nhúng",
+      "Lập trình viên Odoo",
+      "Kỹ sư giải pháp công nghệ",
+      "Chuyên viên vận hành kỹ thuật viễn thông",
+      "Kỹ thuật viên lắp đặt thiết bị chấm công"
+    ];
+
+    function normalizeSearchText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase().trim();
+    }
+
+    let comboboxCloseTimers = {};
+
+    function openCombobox(kind) {
+      if (comboboxCloseTimers[kind]) clearTimeout(comboboxCloseTimers[kind]);
+      filterCombobox(kind);
+    }
+
+    function closeComboboxDelayed(kind) {
+      comboboxCloseTimers[kind] = setTimeout(() => {
+        const dd = document.getElementById(kind === 'school' ? 'cv-school-dropdown' : 'cv-role-dropdown');
+        if (dd) dd.classList.add('hidden');
+      }, 160);
+    }
+
+    function filterCombobox(kind) {
+      const input = document.getElementById(kind === 'school' ? 'cv-input-school' : 'cv-input-role');
+      const dd = document.getElementById(kind === 'school' ? 'cv-school-dropdown' : 'cv-role-dropdown');
+      if (!input || !dd) return;
+      const q = normalizeSearchText(input.value);
+      const source = (kind === 'school') ? NORTHERN_UNIVERSITIES : TARGET_ROLE_OPTIONS;
+      const matches = !q
+        ? source.slice(0, 12)
+        : source.filter(item => normalizeSearchText(item).includes(q) || normalizeSearchText(tr(item)).includes(q)).slice(0, 12);
+
+      if (matches.length === 0) {
+        dd.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-gray-500">${currentLang === 'jp' ? '該当なし（このまま自由入力できます）' : 'Không có trong danh sách — bạn có thể giữ nguyên nội dung vừa gõ'}</div>`;
+      } else {
+        dd.innerHTML = matches.map(item => {
+          const disp = (kind === 'role') ? tr(item) : item;
+          const safeVal = disp.replace(/'/g, "\\'");
+          return `
+            <button type="button" onmousedown="event.preventDefault(); pickComboboxItem('${kind}', '${safeVal}')" class="w-full text-left px-3.5 py-2 text-xs sm:text-[13px] text-gray-800 hover:bg-indigo-50 hover:text-indigo-900 font-medium cursor-pointer transition-colors block">
+              ${disp}
+            </button>
+          `;
+        }).join('');
+      }
+      dd.classList.remove('hidden');
+    }
+
+    function pickComboboxItem(kind, val) {
+      const input = document.getElementById(kind === 'school' ? 'cv-input-school' : 'cv-input-role');
+      if (input) input.value = val;
+      const ddEl = document.getElementById(kind === 'school' ? 'cv-school-dropdown' : 'cv-role-dropdown');
+      if (ddEl) ddEl.classList.add('hidden');
+    }
+
+    function updateYearSelectLabels() {
+      const sel = document.getElementById('cv-input-year');
+      if (!sel) return;
+      const map = (currentLang === 'jp')
+        ? { '': '-- 選択 --', 'Năm 1': '1年生', 'Năm 2': '2年生', 'Năm 3': '3年生', 'Năm 4': '4年生', 'Năm 5': '5年生', 'Đã tốt nghiệp': '既卒 / 新卒', 'Khác': 'その他' }
+        : { '': '-- Chọn --', 'Năm 1': 'Năm 1', 'Năm 2': 'Năm 2', 'Năm 3': 'Năm 3', 'Năm 4': 'Năm 4', 'Năm 5': 'Năm 5', 'Đã tốt nghiệp': 'Đã tốt nghiệp', 'Khác': 'Khác' };
+      Array.from(sel.options).forEach(opt => {
+        if (map[opt.value] !== undefined) opt.text = map[opt.value];
+      });
     }
 
     const CV_SKILL_PRESETS = [
@@ -1821,12 +2141,16 @@
 
       p.cv = {
         fullName: (document.getElementById('cv-input-name')?.value || '').trim() || (currentUser ? currentUser.name : 'Aura User'),
-        education: (document.getElementById('cv-input-edu')?.value || '').trim(),
+        school: (document.getElementById('cv-input-school')?.value || '').trim(),
+        year: (document.getElementById('cv-input-year')?.value || '').trim(),
+        major: (document.getElementById('cv-input-major')?.value || '').trim(),
         targetRole: (document.getElementById('cv-input-role')?.value || '').trim(),
         links: (document.getElementById('cv-input-links')?.value || '').trim(),
         selectedSkills: selected,
         otherSkills: otherRaw,
         existingSkills: combined.join(', '),
+        otherStrengths: (document.getElementById('profile-str-other')?.value || '').trim(),
+        otherValues: (document.getElementById('profile-val-other')?.value || '').trim(),
         projects: (document.getElementById('cv-input-projects')?.value || '').trim()
       };
       if (currentUser && p.cv.fullName) {
@@ -1865,10 +2189,15 @@
         ? `週 ${p.hours || studyHours} 時間` : `${p.hours || studyHours} giờ / tuần`;
 
       document.getElementById('cv-input-name').value = p.cv.fullName || '';
-      document.getElementById('cv-input-edu').value = p.cv.education || '';
+      document.getElementById('cv-input-school').value = p.cv.school || '';
+      updateYearSelectLabels();
+      document.getElementById('cv-input-year').value = p.cv.year || '';
+      document.getElementById('cv-input-major').value = p.cv.major || '';
       document.getElementById('cv-input-role').value = p.cv.targetRole || '';
       document.getElementById('cv-input-links').value = p.cv.links || '';
       document.getElementById('cv-input-skills-other').value = p.cv.otherSkills || '';
+      document.getElementById('profile-str-other').value = p.cv.otherStrengths || '';
+      document.getElementById('profile-val-other').value = p.cv.otherValues || '';
       document.getElementById('cv-input-projects').value = p.cv.projects || '';
 
       renderCvSkillOptions();
@@ -2143,11 +2472,11 @@
                   <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10.5px] font-bold">${jd.domain}</span>
                   <span class="text-xs text-gray-500 font-medium">${jd.company} · ${tr(jd.location)}</span>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-gray-900 leading-snug">${jd.title}</h3>
+                <h3 class="text-base sm:text-[17px] font-extrabold text-gray-950 leading-snug">${jd.title}</h3>
               </div>
               <div class="text-right shrink-0">
                 <span class="inline-block px-2.5 py-0.5 rounded-md border text-[11px] font-bold ${pm.badge}">${pm[currentLang]}</span>
-                <p class="text-lg font-extrabold text-gray-900 mt-1">${jd.matchPct}%</p>
+                <p class="text-2xl font-black tracking-tight text-gray-950 mt-1">${jd.matchPct}%</p>
               </div>
             </div>
             <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -2202,8 +2531,8 @@
             </div>
             <span class="px-2.5 py-0.5 rounded-md border text-[11px] font-bold ${pm.badge}">${activeJd.matchPct}% · ${pm[currentLang]}</span>
           </div>
-          <h2 class="text-base font-bold text-gray-900 leading-snug">${activeJd.title}</h2>
-          <p class="text-xs text-gray-500">${activeJd.company} · ${tr(activeJd.allowance)}</p>
+          <h2 class="text-lg font-extrabold text-gray-950 leading-snug">${activeJd.title}</h2>
+          <p class="text-xs font-medium text-gray-500">${activeJd.company} · ${tr(activeJd.allowance)}</p>
         </div>
 
         <div class="space-y-2">
@@ -2318,9 +2647,7 @@
       if (careerSec) careerSec.classList.toggle('hidden', isJdMode);
       if (skillSec) skillSec.classList.add('hidden');
       if (timeLbl) {
-        timeLbl.innerText = isJdMode
-          ? (currentLang === 'jp' ? '1週間の学習可能時間' : 'Thời gian rảnh mỗi tuần')
-          : (currentLang === 'jp' ? '3. 1週間の学習可能時間' : '3. Thời gian rảnh mỗi tuần');
+        timeLbl.innerText = (currentLang === 'jp') ? '1週間の学習可能時間' : 'Thời gian rảnh mỗi tuần';
       }
       if (topBackLbl) {
         topBackLbl.innerText = isJdMode
@@ -4417,6 +4744,18 @@
       return { stepsDone, notesDone, quizPassed, proofValid, score };
     }
 
+    function toggleMissionDetails() {
+      const box = document.getElementById('mb-extra-details');
+      const btn = document.getElementById('btn-toggle-mb');
+      if (!box) return;
+      const open = box.classList.toggle('hidden');
+      if (btn) {
+        btn.innerText = open
+          ? (currentLang === 'jp' ? '詳細を見る ▾' : 'Xem đầu ra ▾')
+          : (currentLang === 'jp' ? '閉じる ▴' : 'Thu gọn ▴');
+      }
+    }
+
     function renderTaskControlGates() {
       const box = document.getElementById('task-control-gates');
       if (!box) return;
@@ -4429,21 +4768,21 @@
 
       box.innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gray-200/80">
-          <span class="font-bold text-gray-800">${isJp ? '品質ゲート（リアルタイム採点）' : 'Bảng kiểm soát chất lượng (Chấm tự động)'}</span>
-          <span class="px-2 py-0.5 rounded font-bold text-[11px] ${passReady ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${score}/100 ${isJp ? '点' : 'điểm'}</span>
+          <span class="font-extrabold text-gray-800">${isJp ? '現在スコア' : 'Điểm dự kiến'}</span>
+          <span class="px-2.5 py-0.5 rounded-md font-extrabold text-xs ${passReady ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${score} / 100</span>
         </div>
-        <div class="space-y-1.5 text-[11.5px]">
-          <div class="flex items-center justify-between gap-2">
-            <span class="${gate1Ok ? 'text-emerald-800 font-medium' : 'text-gray-600'}">${gate1Ok ? '✓' : '○'} ${isJp ? '1. 実践タスク＋段階メモ (50点)' : '1. Đầu việc + Ghi chú giai đoạn (50đ)'}</span>
-            <span class="font-semibold text-gray-800">${stepsDone}/9 · ${notesDone}/3</span>
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="p-2 rounded-lg border ${gate1Ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-gray-200'}">
+            <p class="text-[10px] font-bold text-gray-500">${isJp ? 'タスク (50)' : 'Việc (50đ)'}</p>
+            <p class="text-sm font-extrabold ${gate1Ok ? 'text-emerald-700' : 'text-gray-900'} mt-0.5">${stepsDone}/9</p>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="${gate2Ok ? 'text-emerald-800 font-medium' : 'text-gray-600'}">${gate2Ok ? '✓' : '○'} ${isJp ? '2. Concept Check 2問/段階 (30点)' : '2. Xác minh Concept Check 2 câu/mốc (30đ)'}</span>
-            <span class="font-semibold text-gray-800">${quizPassed}/3</span>
+          <div class="p-2 rounded-lg border ${gate2Ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-gray-200'}">
+            <p class="text-[10px] font-bold text-gray-500">${isJp ? 'Check (30)' : 'Check (30đ)'}</p>
+            <p class="text-sm font-extrabold ${gate2Ok ? 'text-emerald-700' : 'text-gray-900'} mt-0.5">${quizPassed}/3</p>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="${gate3Ok ? 'text-emerald-800 font-medium' : 'text-gray-600'}">${gate3Ok ? '✓' : '○'} ${isJp ? '3. 成果物URL＋説明20文字以上 (20点)' : '3. Link minh chứng http(s) + mô tả ≥20 ký tự (20đ)'}</span>
-            <span class="font-semibold ${gate3Ok ? 'text-emerald-700' : 'text-amber-700'}">${gate3Ok ? (isJp ? 'OK' : 'Hợp lệ') : (isJp ? '未達成' : 'Còn thiếu')}</span>
+          <div class="p-2 rounded-lg border ${gate3Ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-gray-200'}">
+            <p class="text-[10px] font-bold text-gray-500">${isJp ? 'URL (20)' : 'Link (20đ)'}</p>
+            <p class="text-sm font-extrabold ${gate3Ok ? 'text-emerald-700' : 'text-amber-600'} mt-0.5">${gate3Ok ? 'OK' : (isJp ? '未' : 'Thiếu')}</p>
           </div>
         </div>
       `;
@@ -4466,9 +4805,9 @@
       if (hint) {
         const len = val.trim().length;
         hint.innerText = len >= 10
-          ? (currentLang === 'jp' ? '✓ 実績メモ確認済（Concept Check解放）' : '✓ Ghi chú hợp lệ (đã mở Concept Check)')
-          : (currentLang === 'jp' ? ('あと ' + (10 - len) + ' 文字以上でConcept Checkを解放') : ('Cần thêm ' + (10 - len) + ' ký tự để mở Concept Check'));
-        hint.className = len >= 10 ? 'text-[11px] font-semibold text-emerald-700' : 'text-[11px] text-amber-700';
+          ? (currentLang === 'jp' ? '✓ OK' : '✓ Hợp lệ')
+          : (currentLang === 'jp' ? ('あと ' + (10 - len) + ' 文字') : ('Thiếu ' + (10 - len) + ' ký tự'));
+        hint.className = len >= 10 ? 'text-[11px] font-bold text-emerald-700' : 'text-[11px] text-amber-700';
       }
       if (currentUser) saveSession();
     }
@@ -4513,8 +4852,8 @@
                   ${verified ? '✓' : (!unlocked ? '🔒' : (pIdx + 1))}
                 </span>
                 <div class="min-w-0">
-                  <p class="text-sm font-bold ${unlocked ? 'text-gray-900' : 'text-gray-500'} truncate">${ph.title}</p>
-                  <p class="text-[11.5px] text-gray-500 truncate">${unlocked ? ph.deliverable : (isJp ? '前の段階のConcept Check（2問）をクリアすると解放されます' : 'Hoàn thành & xác minh Concept Check (2/2 câu) giai đoạn trước để mở khóa')}</p>
+                  <p class="text-[15px] font-extrabold ${unlocked ? 'text-gray-950' : 'text-gray-500'} truncate">${ph.title}</p>
+                  <p class="text-[11.5px] text-gray-500 truncate">${unlocked ? ph.deliverable : (isJp ? '前の段階を完了すると解放' : 'Hoàn thành giai đoạn trước để mở')}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -4541,8 +4880,8 @@
                 <!-- Mandatory Phase Evidence Note -->
                 <div class="pt-1.5 space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-1">
-                    <label class="text-[11.5px] font-semibold text-gray-700">${isJp ? 'この段階の実績メモ・実行コマンド（必須・10文字以上）' : 'Ghi chú kết quả / Lệnh đã chạy ở giai đoạn này (bắt buộc ≥ 10 ký tự)'}</label>
-                    <span id="note-status-${pIdx}" class="text-[11px] ${noteLen >= 10 ? 'font-semibold text-emerald-700' : 'text-amber-700'}">${noteLen >= 10 ? (isJp ? '✓ 実績メモ確認済（Concept Check解放）' : '✓ Ghi chú hợp lệ (đã mở Concept Check)') : (isJp ? ('あと ' + (10 - noteLen) + ' 文字以上でConcept Checkを解放') : ('Cần thêm ' + (10 - noteLen) + ' ký tự để mở Concept Check'))}</span>
+                    <label class="text-[11.5px] font-bold text-gray-700">${isJp ? '実績メモ（10文字以上）' : 'Ghi chú kết quả (≥ 10 ký tự)'}</label>
+                    <span id="note-status-${pIdx}" class="text-[11px] ${noteLen >= 10 ? 'font-bold text-emerald-700' : 'text-amber-700'}">${noteLen >= 10 ? (isJp ? '✓ OK' : '✓ Hợp lệ') : (isJp ? ('あと ' + (10 - noteLen) + ' 文字') : ('Thiếu ' + (10 - noteLen) + ' ký tự'))}</span>
                   </div>
                   <input type="text" value="${noteVal}" oninput="updatePhaseNote(${pIdx}, this.value)" placeholder="${ph.noteHint}" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-indigo-600">
                 </div>
@@ -4793,43 +5132,45 @@
       const fbBasis = document.getElementById('prog-fb-basis');
 
       if (!hasSubmission) {
-        deltaBadge.innerText = (currentLang === 'jp') ? '未提出' : 'Chưa có bài nộp';
-        deltaBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gray-100 text-gray-600 border border-gray-200 font-semibold text-xs self-start sm:self-auto";
-        fbCard.className = "border-l-4 border-indigo-400 bg-indigo-50/50 rounded-r-lg p-4 space-y-1.5";
-        fbTitle.className = "text-xs font-bold text-indigo-900";
-        fbTitle.innerText = (currentLang === 'jp') ? 'まだ提出された課題がありません' : 'Chưa có bài thực hành nào được nộp';
+        deltaBadge.innerText = (currentLang === 'jp') ? '未提出' : 'Chưa nộp bài';
+        deltaBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 border border-gray-200 font-bold text-xs self-start sm:self-auto";
+        fbCard.className = "border-l-4 border-indigo-400 bg-indigo-50/50 rounded-r-lg p-4 space-y-1";
+        fbTitle.className = "text-sm font-extrabold text-indigo-950";
+        fbTitle.innerText = (currentLang === 'jp') ? '未提出' : 'Chưa có bài nộp';
         fbBody.innerText = (currentLang === 'jp')
-          ? `「${scopeTitle}」の3〜5日ミニタスクを完了して提出すると、ここに実際の習熟度とフィードバックが記録されます。`
-          : `Hãy hoàn thành nhiệm vụ 3–5 ngày cho "${scopeTitle}" để hệ thống chấm điểm và ghi nhận tiến độ thật của bạn tại đây.`;
+          ? `まずはミニ課題を提出して進捗を記録しましょう。`
+          : `Hoàn thành & nộp nhiệm vụ để hệ thống ghi nhận điểm thật.`;
         fbBasis.classList.add('hidden');
       } else {
         const ev = lastEvaluation;
         deltaBadge.innerText = (currentLang === 'jp')
-          ? `今回のスコア: ${ev.score}/100` : `Điểm nhiệm vụ: ${ev.score}/100`;
+          ? `${ev.score}/100点` : `${ev.score}/100 điểm`;
         deltaBadge.className = ev.score >= 70
-          ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-xs self-start sm:self-auto"
-          : "inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs self-start sm:self-auto";
+          ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs self-start sm:self-auto"
+          : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-bold text-xs self-start sm:self-auto";
 
         if (ev.score >= 70) {
           fbCard.className = "border-l-4 border-emerald-500 bg-emerald-50/60 rounded-r-lg p-4 space-y-2";
-          fbTitle.className = "text-xs font-bold text-emerald-900";
-          fbTitle.innerText = (currentLang === 'jp') ? `✓ 達成：${tr(ev.skillName)} (${ev.score}/100点)` : `✓ Đạt chuẩn: ${ev.skillName} (${ev.score}/100 điểm)`;
+          fbTitle.className = "text-sm font-extrabold text-emerald-950";
+          fbTitle.innerText = (currentLang === 'jp') ? `✓ 達成：${ev.score}/100点` : `✓ Đạt chuẩn · ${ev.score}/100 điểm`;
           fbBody.innerText = (currentLang === 'jp')
-            ? `チェックリストとConcept Checkをクリアしました。次の課題が自動的にアンロックされました。`
-            : `Bạn đã hoàn thành tốt đầu việc và xác minh kiến thức. Nhiệm vụ kế tiếp đã được tự động mở khóa.`;
+            ? `${tr(ev.skillName)}をクリア。次の課題が解放されました。`
+            : `Đã hoàn thành "${ev.skillName}". Bài tiếp theo đã mở khóa.`;
         } else {
           fbCard.className = "border-l-4 border-amber-500 bg-amber-50/60 rounded-r-lg p-4 space-y-2";
-          fbTitle.className = "text-xs font-bold text-amber-900";
-          fbTitle.innerText = (currentLang === 'jp') ? `進行中：${tr(ev.skillName)} (${ev.score}/100点)` : `Cần bổ sung: ${ev.skillName} (${ev.score}/100 điểm)`;
+          fbTitle.className = "text-sm font-extrabold text-amber-950";
+          fbTitle.innerText = (currentLang === 'jp') ? `進行中：${ev.score}/100点` : `Chưa đạt · ${ev.score}/100 điểm`;
           fbBody.innerText = (currentLang === 'jp')
-            ? `まだ未完了の項目またはConcept Checkが残っています。70点以上で次の課題がアンロックされます。`
-            : `Bạn cần hoàn thiện thêm đầu việc, Concept Check hoặc link minh chứng để đạt từ 70/100 điểm và mở khóa bài tiếp theo.`;
+            ? `あと ${70 - ev.score} 点で次課題が解放されます。`
+            : `Cần thêm ${70 - ev.score} điểm để mở khóa bài tiếp theo.`;
         }
 
         fbBasis.classList.remove('hidden');
-        fbBasis.innerText = (currentLang === 'jp')
-          ? `根拠: タスク ${ev.stepsDone}/9 ・ Concept Check ${ev.quizPassed}/3 ・ 提出物 ${ev.proofValid ? '確認済 ✓' : '未添付'}`
-          : `Căn cứ chấm: Đầu việc ${ev.stepsDone}/9 · Concept Check ${ev.quizPassed}/3 · Minh chứng ${ev.proofValid ? 'Hợp lệ ✓' : 'Còn thiếu'}`;
+        fbBasis.innerHTML = `<span class="inline-flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 rounded bg-white/80 border border-black/10">${currentLang === 'jp' ? 'タスク' : 'Việc'}: <strong>${ev.stepsDone}/9</strong></span>
+          <span class="px-2 py-0.5 rounded bg-white/80 border border-black/10">Check: <strong>${ev.quizPassed}/3</strong></span>
+          <span class="px-2 py-0.5 rounded bg-white/80 border border-black/10">Link: <strong>${ev.proofValid ? 'OK' : (currentLang === 'jp' ? '未' : 'Thiếu')}</strong></span>
+        </span>`;
       }
 
       // Lock / Unlock Next Task Card
@@ -4840,22 +5181,22 @@
       const nextBtnText = document.getElementById('btn-prog-new-plan');
 
       document.getElementById('prog-next-body').innerText = (currentLang === 'jp')
-        ? `${tr(nextSkillName)}（3〜4日間）` : `${nextSkillName} (3–4 ngày)`;
+        ? `${tr(nextSkillName)}（3〜4日）` : `${nextSkillName} (3–4 ngày)`;
 
       if (isUnlocked) {
-        nextCard.className = "border border-emerald-200 rounded-lg p-4 space-y-1.5 bg-emerald-50/50";
+        nextCard.className = "border border-emerald-200 rounded-xl p-4 space-y-1 bg-emerald-50/50";
         nextIcon.setAttribute('data-lucide', 'unlock');
         nextStatus.className = "px-2 py-0.5 rounded text-[10.5px] font-bold bg-emerald-600 text-white";
-        nextStatus.innerText = (currentLang === 'jp') ? 'アンロック済' : 'Đã mở khóa';
-        nextHint.innerText = (currentLang === 'jp') ? 'すぐ次の3〜5日課題を開始できます。' : 'Bạn đã đủ điều kiện chuyển sang nhiệm vụ tiếp theo.';
-        nextBtnText.innerText = (currentLang === 'jp') ? '次の課題を開始する' : 'Bắt đầu nhiệm vụ tiếp theo';
+        nextStatus.innerText = (currentLang === 'jp') ? '解放済' : 'Đã mở khóa';
+        nextHint.innerText = '';
+        nextBtnText.innerText = (currentLang === 'jp') ? '次の課題へ進む' : 'Bắt đầu nhiệm vụ tiếp theo';
       } else {
-        nextCard.className = "border border-gray-200 rounded-lg p-4 space-y-1.5 bg-gray-50/80";
+        nextCard.className = "border border-gray-200 rounded-xl p-4 space-y-1 bg-gray-50/80";
         nextIcon.setAttribute('data-lucide', 'lock');
         nextStatus.className = "px-2 py-0.5 rounded text-[10.5px] font-bold bg-gray-200 text-gray-600";
-        nextStatus.innerText = (currentLang === 'jp') ? 'ロック中' : 'Chưa mở khóa';
-        nextHint.innerText = (currentLang === 'jp') ? '現在の課題で70点以上またはConcept Check 3/3を達成すると解放されます。' : 'Đạt ≥ 70/100 điểm hoặc 3/3 Concept Check ở bài hiện tại để tự động mở khóa.';
-        nextBtnText.innerText = (currentLang === 'jp') ? '現在の課題を続ける' : 'Quay lại hoàn thiện bài hiện tại';
+        nextStatus.innerText = (currentLang === 'jp') ? '70点以上で解放' : 'Cần ≥ 70đ';
+        nextHint.innerText = '';
+        nextBtnText.innerText = (currentLang === 'jp') ? '今の課題を続ける' : 'Quay lại làm tiếp bài hiện tại';
       }
 
       // Skill Mastery Map for Active Scope (JD or Career)
@@ -4889,8 +5230,8 @@
         ? new Date(behaviorLog.lastCompletedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         : '—';
       document.getElementById('prog-behavior-log').innerHTML = (currentLang === 'jp')
-        ? `<span>行動ログ（LocalStorage保存）: 訪問 <strong>${behaviorLog.visits || 1}回</strong> ・ 提出 <strong>${subs}回</strong> ・ 達成率 <strong>${rate}%</strong></span><span>最終達成時刻: <strong>${lastTime}</strong></span>`
-        : `<span>Nhật ký hành vi (lưu cục bộ): Phiên học <strong>${behaviorLog.visits || 1}</strong> · Lần nộp <strong>${subs}</strong> · Tỷ lệ đạt chuẩn <strong>${rate}%</strong></span><span>Hoàn thành gần nhất: <strong>${lastTime}</strong></span>`;
+        ? `<div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md bg-gray-100">訪問 <strong>${behaviorLog.visits || 1}回</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">提出 <strong>${subs}回</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">達成率 <strong>${rate}%</strong></span></div><span>最終: <strong>${lastTime}</strong></span>`
+        : `<div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md bg-gray-100">Phiên học: <strong>${behaviorLog.visits || 1}</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">Lần nộp: <strong>${subs}</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">Đạt chuẩn: <strong>${rate}%</strong></span></div><span>Gần nhất: <strong>${lastTime}</strong></span>`;
       lucide.createIcons();
     }
 
@@ -4961,33 +5302,34 @@
         "auth-tab-login": "Đăng nhập", "auth-tab-register": "Đăng ký",
         "lbl-auth-name": "Họ và tên", "lbl-auth-email": "Email", "lbl-auth-pass": "Mật khẩu",
         "survey-time-tag": "~3 phút", "btn-survey-demo": "Mẫu SV năm 3", "btn-survey-skip": "Bỏ qua →", "btn-survey-prev": "← Quay lại",
-        "profile-badge": "✓ Hồ sơ cá nhân & Mini-CV", "profile-title": "Hồ sơ cá nhân & Thế mạnh (CV)", "profile-sub": "Hệ thống tự điền sẵn từ bài chẩn đoán 3 phút. Bạn có thể chỉnh sửa lại và bổ sung kỹ năng / dự án để đối chiếu JD chuẩn xác hơn.",
-        "btn-profile-retake": "Làm lại chẩn đoán 3 phút", "cv-info-heading": "1. Thông tin cá nhân & Kỹ năng hiện có (Mini-CV)", "cv-save-status": "✓ Đã lưu hồ sơ",
-        "cv-lbl-name": "Họ và tên", "cv-lbl-edu": "Trường / Năm học & Chuyên ngành", "cv-lbl-role": "Vị trí ứng tuyển mục tiêu", "cv-lbl-links": "Link GitHub / Portfolio / LinkedIn",
+        "profile-badge": "Hồ sơ cá nhân & Mini-CV", "profile-title": "Hồ sơ cá nhân & Thế mạnh (CV)", "profile-sub": "Hệ thống tự điền sẵn từ bài chẩn đoán 3 phút. Bạn có thể chỉnh sửa lại và bổ sung kỹ năng / dự án để đối chiếu JD chuẩn xác hơn.",
+        "btn-profile-retake": "Làm lại chẩn đoán 3 phút", "cv-info-heading": "Thông tin cá nhân & Kỹ năng hiện có (Mini-CV)", "cv-save-status": "✓ Đã lưu hồ sơ",
+        "cv-lbl-name": "Họ và tên", "cv-lbl-school": "Trường đại học / Học viện (gõ để tìm & chọn)", "cv-lbl-year": "Năm học", "cv-lbl-major": "Chuyên ngành", "cv-lbl-role": "Vị trí ứng tuyển mục tiêu (gõ để tìm & chọn hoặc tự nhập)", "cv-lbl-links": "Link GitHub / Portfolio / LinkedIn",
         "cv-lbl-skills": "Kỹ năng bạn đã có (chọn các kỹ năng phù hợp — dùng trực tiếp để đối chiếu JD)", "cv-lbl-skills-other": "Khác (nếu kỹ năng chưa có trong danh sách trên, nhập cách nhau bằng dấu phẩy):", "cv-lbl-projects": "Dự án tiêu biểu / Kinh nghiệm ngắn (phục vụ chuẩn bị phỏng vấn)",
-        "profile-str-heading": "2. Điểm mạnh nổi bật (chọn tối đa 3)", "profile-val-heading": "3. Giá trị cốt lõi (chọn tối đa 2)", "profile-rec-lbl": "Hướng ngành IT gợi ý từ chẩn đoán",
+        "profile-str-heading": "Điểm mạnh nổi bật (tối đa 3)", "profile-val-heading": "Giá trị cốt lõi (tối đa 2)", "profile-rec-lbl": "Hướng ngành IT gợi ý từ chẩn đoán",
         "btn-profile-to-jd": "Lưu hồ sơ & Đối chiếu JD thực tập", "btn-profile-save-only": "Lưu thay đổi", "btn-profile-to-select": "Tự chọn 10 ngành IT",
-        "jd-title": "Ma trận độ phù hợp JD thực tập IT", "jd-sub": "Đối chiếu Mini-CV & hồ sơ cá nhân với JD mẫu hoặc tự dán JD công ty bạn sắp ứng tuyển / phỏng vấn.",
+        "kicker-jd": "Bước 1 / 4 · Đối chiếu JD", "kicker-select": "Bước 2 / 4 · Lộ trình & Thời gian", "kicker-task": "Bước 3 / 4 · Thực hành 3–5 ngày", "kicker-progress": "Bước 4 / 4 · Tiến độ & Mở khóa",
+        "jd-title": "Ma trận độ phù hợp JD thực tập IT", "jd-sub": "Chọn 1 vị trí bên trái để xem lý do khớp & kỹ năng thiếu, hoặc dán JD công ty bạn sắp ứng tuyển.",
         "btn-toggle-custom-jd": "＋ Nhập JD công ty muốn ứng tuyển", "btn-jd-profile": "Hồ sơ cá nhân / CV",
         "cjd-heading": "Phân tích JD công ty bạn sắp ứng tuyển / phỏng vấn", "cjd-sub": "Dán mô tả yêu cầu JD thật — Aura sẽ tự trích xuất kỹ năng, đối chiếu với Mini-CV của bạn và lập lộ trình ôn gấp 3–5 ngày.",
         "btn-cjd-sample": "Dán mẫu JD thực tế", "cjd-lbl-title": "Tên vị trí ứng tuyển *", "cjd-lbl-company": "Tên công ty *", "cjd-lbl-domain": "Mảng công việc",
         "cjd-lbl-desc": "Mô tả công việc & Yêu cầu kỹ năng (dán trực tiếp từ tin tuyển dụng) *", "btn-cjd-cancel": "Đóng", "btn-cjd-submit": "Phân tích & Đối chiếu với CV ngay →", "jd-leg-high": "Nên nộp (≥75%)", "jd-leg-mid": "Cân nhắc (50–74%)", "jd-leg-low": "Bỏ qua (<50%)",
         "select-jd-tag": "Lộ trình theo JD đang ứng tuyển", "btn-back-jd-matrix": "Đổi JD khác", "btn-clear-jd-ctx": "Học tự do 10 ngành", "select-jd-missing-lbl": "Kỹ năng bắt buộc đang thiếu từ JD (chọn kỹ năng để tạo nhiệm vụ 3–5 ngày):",
-        "select-title": "Mục tiêu & Thời gian học", "select-lbl-goal": "1. Mục tiêu nghề nghiệp IT (10 ngành)", "btn-retake-survey": "Làm lại chẩn đoán 3 phút",
-        "select-lbl-skill": "2. Kỹ năng ưu tiên học trước", "select-lbl-time": "3. Thời gian rảnh mỗi tuần",
-        "roadmap-heading": "2. Sơ đồ lộ trình (Mindmap Roadmap) & Chọn kỹ năng ưu tiên", "roadmap-sub": "Các vị trí nghề nghiệp ở trục giữa, nhánh kỹ năng tỏa 2 bên theo thứ tự học. Bấm vào kỹ năng trên sơ đồ để chọn học.",
+        "select-title": "Mục tiêu & Thời gian học", "select-lbl-goal": "Chọn mục tiêu nghề nghiệp IT (10 ngành)", "btn-retake-survey": "Làm lại chẩn đoán 3 phút",
+        "select-lbl-skill": "Kỹ năng ưu tiên học trước", "select-lbl-time": "Thời gian rảnh mỗi tuần",
+        "roadmap-heading": "Sơ đồ lộ trình (Mindmap) & Chọn kỹ năng ưu tiên", "roadmap-sub": "Các vị trí nghề nghiệp ở trục giữa, nhánh kỹ năng tỏa 2 bên theo thứ tự học. Bấm trực tiếp vào kỹ năng trên sơ đồ để chọn học.",
         "sum-title": "Tóm tắt lộ trình", "sum-lbl-track": "Mục tiêu nghề nghiệp", "sum-lbl-skill": "Kỹ năng ưu tiên", "sum-lbl-pace": "Thời lượng dự kiến", "sum-lbl-salary": "Mức lương tham khảo",
         "btn-select-back-home": "Quay lại Trang chủ", "btn-confirm-select": "Bắt đầu nhiệm vụ thực hành",
-        "rhythm-heading": "Nhịp học chuẩn mỗi ngày: 1.5 giờ (90 phút)", "rhythm-sub": "Chia nhỏ để học sâu, không quá tải",
-        "task-top-back-lbl": "Quay lại Lộ trình", "mb-lbl-scenario": "Bối cảnh bài toán thực tế", "mb-lbl-output": "Sản phẩm đầu ra bắt buộc", "mb-lbl-criteria": "Tiêu chí đạt chuẩn (≥ 70/100)", "rhythm-p1": "Thực hành 3 bước", "rhythm-p2": "Concept Check (2 câu/mốc)", "rhythm-p3": "Rà soát & sửa lỗi",
-        "task-steps-heading": "Checklist thực hành 3 giai đoạn", "task-steps-hint": "Xác minh từng giai đoạn để mở khóa giai đoạn tiếp theo",
-        "task-submit-heading": "Nộp kết quả thực hành", "task-submit-lbl": "Link sản phẩm / Ghi chú kết quả", "btn-fill-task-sample": "Điền mẫu",
+        "rhythm-heading": "90p/ngày:", "rhythm-sub": "",
+        "task-top-back-lbl": "Quay lại Lộ trình", "mb-lbl-scenario": "Đề bài:", "mb-lbl-output": "Đầu ra bắt buộc", "mb-lbl-criteria": "Điều kiện đạt (≥ 70/100)", "btn-toggle-mb": "Xem đầu ra ▾", "rhythm-p1": "Thực hành", "rhythm-p2": "Check", "rhythm-p3": "Sửa lỗi",
+        "task-steps-heading": "Checklist 3 giai đoạn", "task-steps-hint": "Làm lần lượt 1 → 2 → 3",
+        "task-submit-heading": "Nộp kết quả", "task-submit-lbl": "Link sản phẩm & Ghi chú", "btn-fill-task-sample": "Điền mẫu",
         "task-feeling-lbl": "Mức độ nắm bài", "feel-1": "Cần ôn thêm", "feel-2": "Đã hiểu rõ ✓", "feel-3": "Rất tự tin",
         "btn-submit-task": "Nộp kết quả", "btn-task-back-select": "Đổi mục tiêu / thời gian",
-        "prog-core-tag": "Chỉ so sánh với chính bạn (Không bảng xếp hạng)", "prog-chart-title": "Biểu đồ tiến bộ cá nhân (Hôm qua vs. Hôm nay)",
-        "prog-chart-sub": "Thang điểm kỹ năng (0 – 100)", "legend-yesterday": "Hôm qua", "legend-today": "Hôm nay",
-        "lbl-stat-yesterday": "Trước nhiệm vụ này", "lbl-stat-today": "Hiện tại",
-        "prog-fb-heading": "Phản hồi tăng trưởng & Mở khóa bài tiếp", "prog-map-title": "Tổng quan toàn bộ kỹ năng của ngành", "prog-map-sub": "Tự động cập nhật khi bạn vượt qua kiểm tra từng nhiệm vụ 3–5 ngày",
+        "prog-core-tag": "Hôm qua vs. Hôm nay · Không bảng xếp hạng", "prog-chart-title": "Tiến độ cá nhân",
+        "prog-chart-sub": "Điểm kỹ năng (0 – 100)", "legend-yesterday": "Hôm qua", "legend-today": "Hôm nay",
+        "lbl-stat-yesterday": "Trước đó", "lbl-stat-today": "Hiện tại",
+        "prog-fb-heading": "Kết quả & Bước tiếp theo", "prog-map-title": "Kỹ năng của lộ trình", "prog-map-sub": "",
         "btn-prog-back-task": "Nhiệm vụ vừa làm", "btn-prog-home": "Về Trang chủ"
       },
       jp: {
@@ -5010,33 +5352,34 @@
         "auth-tab-login": "ログイン", "auth-tab-register": "新規登録",
         "lbl-auth-name": "お名前", "lbl-auth-email": "メールアドレス", "lbl-auth-pass": "パスワード",
         "survey-time-tag": "約3分", "btn-survey-demo": "3年生デモ入力", "btn-survey-skip": "スキップ →", "btn-survey-prev": "← 戻る",
-        "profile-badge": "✓ 個人プロフィール・ミニCV", "profile-title": "個人プロフィール＆強み (ミニCV)", "profile-sub": "3分診断の結果が自動入力されます。スキルや制作実績を自由に追記・編集してJD照合の精度を高められます。",
-        "btn-profile-retake": "3分診断をやり直す", "cv-info-heading": "1. 基本情報・保有スキル (ミニCV)", "cv-save-status": "✓ 保存しました",
-        "cv-lbl-name": "お名前", "cv-lbl-edu": "大学・学年・専攻", "cv-lbl-role": "志望ポジション", "cv-lbl-links": "GitHub / ポートフォリオ / LinkedIn",
+        "profile-badge": "個人プロフィール・ミニCV", "profile-title": "個人プロフィール＆強み (ミニCV)", "profile-sub": "3分診断の結果が自動入力されます。スキルや制作実績を自由に追記・編集してJD照合の精度を高められます。",
+        "btn-profile-retake": "3分診断をやり直す", "cv-info-heading": "基本情報・保有スキル (ミニCV)", "cv-save-status": "✓ 保存しました",
+        "cv-lbl-name": "お名前", "cv-lbl-school": "大学・専門学校（入力して候補から選択）", "cv-lbl-year": "学年", "cv-lbl-major": "専攻・学科", "cv-lbl-role": "志望ポジション（入力して選択または自由入力）", "cv-lbl-links": "GitHub / ポートフォリオ / LinkedIn",
         "cv-lbl-skills": "保有スキル（該当するスキルを選択 — JD適合度の算出に直接使用）", "cv-lbl-skills-other": "その他（一覧にないスキルはカンマ区切りで入力）：", "cv-lbl-projects": "主な制作物・経験（面接対策メモ）",
-        "profile-str-heading": "2. 際立つ強み（最大3つ選択）", "profile-val-heading": "3. コア価値観（最大2つ選択）", "profile-rec-lbl": "診断に基づくおすすめIT職種",
+        "profile-str-heading": "際立つ強み（最大3つ）", "profile-val-heading": "コア価値観（最大2つ）", "profile-rec-lbl": "診断に基づくおすすめIT職種",
         "btn-profile-to-jd": "保存してJD適合診断へ進む", "btn-profile-save-only": "変更を保存", "btn-profile-to-select": "10職種から自由に選ぶ",
-        "jd-title": "ITインターンJD適合度マトリクス", "jd-sub": "ミニCV・診断結果をもとに、サンプルJDや応募予定企業のJDを照合します。",
+        "kicker-jd": "ステップ 1 / 4 · JD適合診断", "kicker-select": "ステップ 2 / 4 · ロードマップ・時間", "kicker-task": "ステップ 3 / 4 · 3〜5日実践課題", "kicker-progress": "ステップ 4 / 4 · 進捗・アンロック",
+        "jd-title": "ITインターンJD適合度マトリクス", "jd-sub": "左の一覧からJDを選ぶと適合理由と不足スキルが表示されます。応募予定企業のJD貼り付けも可能です。",
         "btn-toggle-custom-jd": "＋ 応募予定企業のJDを入力", "btn-jd-profile": "プロフィール / CV",
         "cjd-heading": "応募・面接予定企業のJDを分析", "cjd-sub": "実際の求人要件を貼り付けると、保有スキルと照合して3〜5日の対策ロードマップを作成できます。",
         "btn-cjd-sample": "サンプルJDを入力", "cjd-lbl-title": "応募職種名 *", "cjd-lbl-company": "企業名 *", "cjd-lbl-domain": "分野",
         "cjd-lbl-desc": "仕事内容・必須スキル要件（求人票から貼り付け） *", "btn-cjd-cancel": "閉じる", "btn-cjd-submit": "CVと照合して分析する →", "jd-leg-high": "応募推奨 (≥75%)", "jd-leg-mid": "検討 (50–74%)", "jd-leg-low": "見送り (<50%)",
         "select-jd-tag": "選択中のJD向けロードマップ", "btn-back-jd-matrix": "別のJDを選ぶ", "btn-clear-jd-ctx": "10職種から自由選択", "select-jd-missing-lbl": "JDから抽出された不足必須スキル（選択して3〜5日課題を開始）：",
-        "select-title": "目標・学習時間の選択", "select-lbl-goal": "1. 目指すIT職種（全10職種）", "btn-retake-survey": "3分診断をやり直す",
-        "select-lbl-skill": "2. 優先して学ぶスキル", "select-lbl-time": "3. 1週間の学習可能時間",
-        "roadmap-heading": "2. キャリアロードマップ（マインドマップ）＆スキル選択", "roadmap-sub": "中央に職種ステップ、左右に学ぶ順序のスキルを展開。ノードをクリックして学習スキルを切り替えられます。",
+        "select-title": "目標・学習時間の選択", "select-lbl-goal": "目指すIT職種を選択（全10職種）", "btn-retake-survey": "3分診断をやり直す",
+        "select-lbl-skill": "優先して学ぶスキル", "select-lbl-time": "1週間の学習可能時間",
+        "roadmap-heading": "キャリアロードマップ（マインドマップ）＆スキル選択", "roadmap-sub": "中央に職種ステップ、左右に学ぶ順序のスキルを展開。ノードをクリックして学習スキルを切り替えられます。",
         "sum-title": "学習プランの概要", "sum-lbl-track": "目標職種", "sum-lbl-skill": "優先スキル", "sum-lbl-pace": "目安期間", "sum-lbl-salary": "参考給与レンジ",
         "btn-select-back-home": "ホームへ戻る", "btn-confirm-select": "実践課題を開始する",
-        "rhythm-heading": "推奨学習リズム：1日1.5時間（90分）", "rhythm-sub": "無理なく深く身につく時間配分",
-        "task-top-back-lbl": "ロードマップへ戻る", "mb-lbl-scenario": "実践シナリオ", "mb-lbl-output": "必須成果物", "mb-lbl-criteria": "達成基準（70点以上）", "rhythm-p1": "3ステップ実践", "rhythm-p2": "Concept Check (各2問)", "rhythm-p3": "見直し＆修正",
-        "task-steps-heading": "3段階実践チェックリスト", "task-steps-hint": "各段階を検証すると次の段階が解放されます",
-        "task-submit-heading": "課題結果の提出", "task-submit-lbl": "成果物リンク / 提出メモ", "btn-fill-task-sample": "サンプル入力",
-        "task-feeling-lbl": "理解度チェック", "feel-1": "復習が必要", "feel-2": "理解できた ✓", "feel-3": "自信あり",
+        "rhythm-heading": "1日90分:", "rhythm-sub": "",
+        "task-top-back-lbl": "ロードマップへ戻る", "mb-lbl-scenario": "課題:", "mb-lbl-output": "必須成果物", "mb-lbl-criteria": "達成基準 (70点以上)", "btn-toggle-mb": "詳細を見る ▾", "rhythm-p1": "実践", "rhythm-p2": "Check", "rhythm-p3": "修正",
+        "task-steps-heading": "3段階チェックリスト", "task-steps-hint": "1 → 2 → 3 の順に完了",
+        "task-submit-heading": "結果の提出", "task-submit-lbl": "成果物URL・メモ", "btn-fill-task-sample": "サンプル入力",
+        "task-feeling-lbl": "理解度", "feel-1": "要復習", "feel-2": "理解できた ✓", "feel-3": "自信あり",
         "btn-submit-task": "課題を提出する", "btn-task-back-select": "目標・時間を変更",
-        "prog-core-tag": "ランキング非表示（昨日の自分との比較）", "prog-chart-title": "個人成長グラフ（昨日 vs 今日）",
-        "prog-chart-sub": "スキル習熟度 (0 – 100)", "legend-yesterday": "昨日", "legend-today": "今日",
+        "prog-core-tag": "昨日 vs 今日 · ランキング非表示", "prog-chart-title": "個人の進捗",
+        "prog-chart-sub": "スキルスコア (0 – 100)", "legend-yesterday": "昨日", "legend-today": "今日",
         "lbl-stat-yesterday": "提出前", "lbl-stat-today": "現在",
-        "prog-fb-heading": "成長フィードバック＆次課題アンロック", "prog-map-title": "この職種の全スキル進捗マップ", "prog-map-sub": "3〜5日の実践課題をクリアすると自動的に更新されます",
+        "prog-fb-heading": "結果＆次のステップ", "prog-map-title": "スキル一覧", "prog-map-sub": "",
         "btn-prog-back-task": "課題に戻る", "btn-prog-home": "ホームへ戻る"
       }
     };
@@ -5062,9 +5405,12 @@
           "landing-search": "Tìm ngành nghề, kỹ năng...",
           "input-auth-name": "Nguyễn Minh Anh",
           "cv-input-name": "Nguyễn Minh Anh",
-          "cv-input-edu": "ĐH Bách khoa Hà Nội — Năm 3 CNTT",
-          "cv-input-role": "Backend / Security / AI Intern",
+          "cv-input-school": "Gõ tên trường (VD: Bách khoa, HUST, UET, PTIT, FPT...)",
+          "cv-input-major": "VD: CNTT Việt–Nhật, KHMT, KTPM...",
+          "cv-input-role": "Gõ vị trí (VD: Backend Intern, AI Lead, QA/Tester, An ninh mạng...)",
           "cv-input-skills-other": "VD: Rust, Figma, AWS, Odoo, Kubernetes...",
+          "profile-str-other": "Khác (tự điền điểm mạnh của bạn)...",
+          "profile-val-other": "Khác (tự điền giá trị cốt lõi của bạn)...",
           "cv-input-projects": "VD: Web quản lý thư viện bằng Python Flask + PostgreSQL; Đồ án môn Mạng máy tính...",
           "cjd-input-title": "VD: Backend Python Intern",
           "cjd-input-company": "VD: FPT Software / VNG",
@@ -5075,9 +5421,12 @@
           "landing-search": "職種名・スキルで検索...",
           "input-auth-name": "山田 太郎",
           "cv-input-name": "山田 太郎",
-          "cv-input-edu": "ハノイ工科大学 — 情報工学科 3年",
-          "cv-input-role": "Backend / Security / AI インターン",
+          "cv-input-school": "大学名を入力（例: HUST, UET, PTIT, FPT...）",
+          "cv-input-major": "例: 情報工学・ITSS・ソフトウェア工学...",
+          "cv-input-role": "ポジションを入力（例: Backend Intern, AI, QA, Security...）",
           "cv-input-skills-other": "例: Rust, Figma, AWS, Odoo, Kubernetes...",
+          "profile-str-other": "その他（自分の強みを自由入力）...",
+          "profile-val-other": "その他（コア価値観を自由入力）...",
           "cv-input-projects": "例: Python Flask + PostgreSQLで図書館管理Webを開発...",
           "cjd-input-title": "例: Backend Python インターン",
           "cjd-input-company": "例: FPT Software / VNG",
@@ -5128,6 +5477,7 @@
       updateSelectSubtitle();
       selectConfidence(confidenceLevel);
       renderSurveyQuestion();
+      updateYearSelectLabels();
       if (userProfile || currentScreen === 'profile') renderProfileScreen();
       renderJdScreen();
       renderSelectJdBanner();
