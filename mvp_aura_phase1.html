@@ -1801,27 +1801,40 @@
     function ensureUserProfile() {
       if (!userProfile) {
         userProfile = {
-          strengths: ['logic', 'system'],
-          values: ['growth', 'clarity'],
-          recommendedCareerId: currentCareerId,
-          hours: studyHours,
+          strengths: [],
+          values: [],
+          recommendedCareerId: null,
+          hours: null,
+          completedAt: null,
           cv: {
-            fullName: currentUser ? currentUser.name : 'Aura User',
-            education: '',
-            targetRole: getCareerById(currentCareerId).name,
+            fullName: currentUser ? currentUser.name : '',
+            school: '',
+            year: '',
+            major: '',
+            targetRole: '',
             links: '',
+            selectedSkills: [],
+            otherSkills: '',
             existingSkills: '',
+            otherStrengths: '',
+            otherValues: '',
             projects: ''
           }
         };
       }
       if (!userProfile.cv) {
         userProfile.cv = {
-          fullName: currentUser ? currentUser.name : 'Aura User',
-          education: '',
-          targetRole: getCareerById(userProfile.recommendedCareerId || currentCareerId).name,
+          fullName: currentUser ? currentUser.name : '',
+          school: '',
+          year: '',
+          major: '',
+          targetRole: '',
           links: '',
+          selectedSkills: [],
+          otherSkills: '',
           existingSkills: '',
+          otherStrengths: '',
+          otherValues: '',
           projects: ''
         };
       }
@@ -2183,10 +2196,17 @@
     function renderProfileScreen() {
       const p = ensureUserProfile();
       syncCvSkillsFromString(p);
-      const career = getCareerById(p.recommendedCareerId || currentCareerId);
-      document.getElementById('profile-rec-career').innerText = tr(career.name);
-      document.getElementById('profile-hours-pill').innerText = (currentLang === 'jp')
-        ? `週 ${p.hours || studyHours} 時間` : `${p.hours || studyHours} giờ / tuần`;
+      if (p.recommendedCareerId) {
+        const career = getCareerById(p.recommendedCareerId);
+        document.getElementById('profile-rec-career').innerText = tr(career.name);
+        document.getElementById('profile-hours-pill').innerText = (currentLang === 'jp')
+          ? `週 ${p.hours || studyHours} 時間` : `${p.hours || studyHours} giờ / tuần`;
+      } else {
+        document.getElementById('profile-rec-career').innerText = (currentLang === 'jp')
+          ? '3分診断が未完了です（上のボタンから診断可能）' : 'Chưa làm chẩn đoán 3 phút';
+        document.getElementById('profile-hours-pill').innerText = (currentLang === 'jp')
+          ? '未設定' : 'Chưa thiết lập';
+      }
 
       document.getElementById('cv-input-name').value = p.cv.fullName || '';
       document.getElementById('cv-input-school').value = p.cv.school || '';
@@ -2228,55 +2248,112 @@
 
     function getUserCvSkillTokens() {
       const raw = (userProfile && userProfile.cv && userProfile.cv.existingSkills) ? userProfile.cv.existingSkills : '';
-      return raw.split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(s => s.length >= 2);
+      return raw.split(/[,;\n]+/).map(s => normalizeSearchText(s)).filter(s => s.length >= 2);
     }
 
-    function isSkillInCv(skillName, cvTokens) {
-      if (!cvTokens.length) return false;
-      const lower = skillName.toLowerCase();
-      return cvTokens.some(tok => lower.includes(tok) || tok.includes(lower));
+    function getSkillKeywordsForMatch(skillName) {
+      const norm = normalizeSearchText(skillName);
+      const aliasMap = [
+        { test: ['python'], kws: ['python', 'flask', 'django', 'fastapi', 'pandas'] },
+        { test: ['rest api', 'jwt'], kws: ['rest api', 'api', 'jwt', 'fastapi', 'flask', 'django', 'express', 'spring'] },
+        { test: ['sql', 'csdl', 'database'], kws: ['sql', 'postgresql', 'postgres', 'mysql', 'sqlite', 'mongodb', 'csdl', 'database'] },
+        { test: ['react', 'component', 'ui'], kws: ['react', 'vue', 'angular', 'next.js', 'frontend', 'javascript', 'typescript', 'html/css'] },
+        { test: ['postman', 'test case', 'bug', 'regression'], kws: ['postman', 'test case', 'testcase', 'qa', 'tester', 'bug', 'regression', 'selenium', 'playwright'] },
+        { test: ['owasp', 'sql injection', 'log', 'bao mat'], kws: ['owasp', 'sql injection', 'sqli', 'xss', 'security', 'bao mat', 'firewall', 'siem', 'log'] },
+        { test: ['machine learning', 'du lieu'], kws: ['machine learning', 'ml', 'deep learning', 'scikit', 'pytorch', 'tensorflow', 'pandas', 'data'] },
+        { test: ['dbt', 'data modeling'], kws: ['dbt', 'data modeling', 'etl', 'elt', 'warehouse', 'bigquery', 'redshift'] },
+        { test: ['c/c++', 'nhung'], kws: ['c/c++', 'c++', 'embedded', 'nhung', 'arduino', 'stm32', 'ros'] },
+        { test: ['linux'], kws: ['linux', 'ubuntu', 'bash', 'shell', 'docker'] }
+      ];
+      const extra = [];
+      aliasMap.forEach(a => {
+        if (a.test.some(t => norm.includes(t))) extra.push(...a.kws);
+      });
+      return [norm, ...extra];
+    }
+
+    function isSkillInCv(skillName, cvTokens, projectTextNorm) {
+      const kws = getSkillKeywordsForMatch(skillName);
+      if (cvTokens.length && cvTokens.some(tok => kws.some(k => k.includes(tok) || tok.includes(k)))) return 'cv';
+      if (projectTextNorm && kws.some(k => k.length >= 2 && projectTextNorm.includes(k))) return 'project';
+      return false;
+    }
+
+    function isTargetRoleAligned(jd, targetRoleNorm) {
+      if (!targetRoleNorm) return false;
+      const domainKws = {
+        BE: ['backend', 'back-end', 'api', 'python', 'node', 'java', 'odoo', 'embedded', 'nhung', 'c/c++'],
+        FE: ['frontend', 'front-end', 'react', 'vue', 'ui', 'web'],
+        AI: ['ai', 'machine learning', 'data', 'analytics', 'ml', 'nlp'],
+        QA: ['qa', 'tester', 'test', 'kiem thu'],
+        Security: ['security', 'an ninh', 'soc', 'bao mat', 'pentest', 'mang']
+      };
+      const titleNorm = normalizeSearchText(jd.title);
+      if (titleNorm.includes(targetRoleNorm) || targetRoleNorm.includes(titleNorm)) return true;
+      return (domainKws[jd.domain] || []).some(k => targetRoleNorm.includes(k));
     }
 
     function computeJdMatches() {
       const prof = userProfile;
       const cvTokens = getUserCvSkillTokens();
+      const projectTextNorm = normalizeSearchText((prof && prof.cv) ? ((prof.cv.projects || '') + ' ' + (prof.cv.major || '')) : '');
+      const targetRoleNorm = normalizeSearchText((prof && prof.cv) ? (prof.cv.targetRole || '') : '');
+      const hasProfileSignal = !!(prof && (
+        (prof.strengths && prof.strengths.length > 0) ||
+        (prof.values && prof.values.length > 0) ||
+        cvTokens.length > 0 ||
+        projectTextNorm.length >= 3 ||
+        targetRoleNorm.length >= 2
+      ));
 
       return getAllJds().map(jd => {
-        let pct = 58;
+        let pct = 0;
         let matchedStrengths = [];
         let matchedValues = [];
-        const matchedSkillsFromCv = jd.mustHaveMissing.filter(s => isSkillInCv(s, cvTokens));
-        const actualMissingSkills = jd.mustHaveMissing.filter(s => !isSkillInCv(s, cvTokens));
+        const matchedSkillsFromCv = [];
+        const matchedSkillsFromProject = [];
+        const actualMissingSkills = [];
 
-        if (prof) {
-          matchedStrengths = (jd.targetStrengths || []).filter(s => prof.strengths.includes(s));
-          matchedValues = (jd.targetValues || []).filter(v => prof.values.includes(v));
+        jd.mustHaveMissing.forEach(s => {
+          const hit = isSkillInCv(s, cvTokens, projectTextNorm);
+          if (hit === 'cv') matchedSkillsFromCv.push(s);
+          else if (hit === 'project') matchedSkillsFromProject.push(s);
+          else actualMissingSkills.push(s);
+        });
+
+        const allMatchedSkills = [...matchedSkillsFromCv, ...matchedSkillsFromProject];
+        const roleAligned = isTargetRoleAligned(jd, targetRoleNorm);
+
+        if (hasProfileSignal) {
+          matchedStrengths = (jd.targetStrengths || []).filter(s => (prof.strengths || []).includes(s));
+          matchedValues = (jd.targetValues || []).filter(v => (prof.values || []).includes(v));
           let strPts = 0;
           (jd.targetStrengths || []).forEach(s => {
-            const rank = prof.strengths.indexOf(s);
-            if (rank === 0) strPts += 26;
-            else if (rank === 1) strPts += 18;
-            else if (rank === 2) strPts += 12;
+            const rank = (prof.strengths || []).indexOf(s);
+            if (rank === 0) strPts += 24;
+            else if (rank === 1) strPts += 16;
+            else if (rank === 2) strPts += 10;
           });
-          strPts = Math.min(48, strPts);
-          const valPts = matchedValues.length === 2 ? 20 : (matchedValues.length === 1 ? 12 : 4);
+          strPts = Math.min(42, strPts);
+          const valPts = matchedValues.length === 2 ? 16 : (matchedValues.length === 1 ? 10 : 0);
           const cvSkillPts = jd.mustHaveMissing.length > 0
-            ? Math.round((matchedSkillsFromCv.length / jd.mustHaveMissing.length) * 20)
+            ? Math.round((allMatchedSkills.length / jd.mustHaveMissing.length) * 28)
             : 10;
-          pct = Math.max(36, Math.min(96, 12 + strPts + valPts + cvSkillPts));
-        } else {
-          const fallbackMap = { 'jd-be-1': 78, 'jd-ai-1': 76, 'jd-qa-1': 68, 'jd-sec-1': 64, 'jd-fe-1': 60, 'jd-ai-2': 52, 'jd-be-2': 46 };
-          pct = fallbackMap[jd.id] || 65;
+          const rolePts = roleAligned ? 10 : 0;
+          pct = Math.max(15, Math.min(96, 8 + strPts + valPts + cvSkillPts + rolePts));
         }
 
         const priority = pct >= 75 ? 'high' : (pct >= 50 ? 'mid' : 'low');
         return {
           ...jd,
           matchPct: pct,
+          hasProfileSignal,
           priority,
+          roleAligned,
           matchedStrengths,
           matchedValues,
-          matchedSkillsFromCv,
+          matchedSkillsFromCv: allMatchedSkills,
+          matchedSkillsFromProject,
           actualMissingSkills: actualMissingSkills.length > 0 ? actualMissingSkills : jd.mustHaveMissing
         };
       }).sort((a, b) => {
@@ -2494,12 +2571,17 @@
       const pm = priorityMeta[activeJd.priority];
 
       const reasonLines = [];
-      if (userProfile) {
+      if (activeJd.hasProfileSignal) {
+        if (activeJd.roleAligned) {
+          reasonLines.push(currentLang === 'jp'
+            ? `ミニCVの志望ポジションと一致しています。`
+            : `Khớp đúng với Vị trí ứng tuyển mục tiêu trong Mini-CV của bạn.`);
+        }
         if (activeJd.matchedSkillsFromCv.length > 0) {
           const cvNames = activeJd.matchedSkillsFromCv.map(s => tr(s)).join(', ');
           reasonLines.push(currentLang === 'jp'
-            ? `CV記載スキルと一致：${cvNames}`
-            : `Khớp kỹ năng đã có trong Mini-CV: ${cvNames}`);
+            ? `CV・制作実績のスキルと一致：${cvNames}`
+            : `Khớp kỹ năng / dự án trong Mini-CV: ${cvNames}`);
         }
         if (activeJd.matchedStrengths.length > 0) {
           const names = activeJd.matchedStrengths.map(k => STRENGTH_META[k][currentLang]).join(', ');
@@ -2518,8 +2600,8 @@
         }
       } else {
         reasonLines.push(currentLang === 'jp'
-          ? `3分診断またはCV登録を行うと、精密なMatch Reasonが算出されます。`
-          : `Cập nhật Hồ sơ cá nhân / CV hoặc làm chẩn đoán 3 phút để hệ thống tính chính xác % phù hợp với bạn.`);
+          ? `まだプロフィール情報が未入力です。3分診断またはミニCVを記入すると適合度(%)が自動算出されます。`
+          : `Chưa có dữ liệu hồ sơ. Hãy làm chẩn đoán 3 phút hoặc điền kỹ năng / dự án trong Mini-CV để hệ thống tính % phù hợp thật.`);
       }
 
       document.getElementById('jd-reason-panel').innerHTML = `
