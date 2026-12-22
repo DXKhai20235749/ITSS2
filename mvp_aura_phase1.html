@@ -628,6 +628,9 @@
           <button type="button" onclick="openProfileOrSurvey()" id="btn-jd-profile" class="px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 cursor-pointer transition-colors">
             Hồ sơ cá nhân / CV
           </button>
+          <button type="button" onclick="goToFreeCareersFromJd()" id="btn-jd-to-10-careers" class="px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 text-xs font-bold text-indigo-700 cursor-pointer transition-colors">
+            Chọn tự do 10 ngành IT →
+          </button>
         </div>
       </div>
 
@@ -668,6 +671,11 @@
         <div>
           <label id="cjd-lbl-desc" for="cjd-input-desc" class="block text-xs font-semibold text-gray-700 mb-1">Mô tả công việc & Yêu cầu kỹ năng (dán trực tiếp từ tin tuyển dụng) *</label>
           <textarea id="cjd-input-desc" rows="4" placeholder="VD: Yêu cầu nắm vững Python, REST API, SQL/PostgreSQL, Git. Biết Docker, Unit Test hoặc OWASP là lợi thế..." class="w-full rounded-lg border border-gray-300 p-3 text-xs sm:text-sm focus:outline-none focus:border-indigo-600"></textarea>
+        </div>
+
+        <div>
+          <label id="cjd-lbl-extra" for="cjd-input-extra-skills" class="block text-xs font-semibold text-gray-700 mb-1">Bổ sung kỹ năng yêu cầu (tùy chọn — cách nhau bằng dấu phẩy nếu sợ sót từ viết tắt)</label>
+          <input id="cjd-input-extra-skills" type="text" placeholder="VD: Redis, GraphQL, Spring Security, Unit Test..." class="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-indigo-600">
         </div>
 
         <p id="cjd-error-msg" class="hidden text-xs font-medium text-rose-600"></p>
@@ -934,8 +942,19 @@
 
           <div class="space-y-4">
             <div>
-              <label id="task-submit-lbl" for="task-submission-input" class="block text-xs font-semibold text-gray-700 mb-1.5">Link sản phẩm (GitHub / Drive / Notion) & Ghi chú kết quả</label>
+              <label id="task-submit-lbl" for="task-submission-input" class="block text-xs font-semibold text-gray-700 mb-1.5">Link sản phẩm HOẶC dán đoạn code / ghi chú chi tiết (≥ 60 ký tự)</label>
               <textarea id="task-submission-input" oninput="renderTaskControlGates()" rows="4" class="w-full rounded-lg border border-gray-300 bg-white p-3 text-xs sm:text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition-all"></textarea>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-[11.5px] font-semibold text-gray-700 cursor-pointer transition-colors">
+                  <i data-lucide="image" class="w-3.5 h-3.5 text-indigo-600"></i>
+                  <span id="lbl-upload-proof">Hoặc chọn ảnh chụp kết quả</span>
+                  <input id="task-proof-file" type="file" accept="image/*" onchange="handleProofFileChange(event)" class="hidden">
+                </label>
+                <div id="task-proof-file-badge" class="hidden inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-md max-w-[200px]">
+                  <span id="task-proof-file-name" class="truncate"></span>
+                  <button type="button" onclick="clearProofFile()" class="text-gray-400 hover:text-rose-600 cursor-pointer shrink-0">✕</button>
+                </div>
+              </div>
             </div>
 
             <div>
@@ -1006,6 +1025,12 @@
               <p id="prog-fb-good-title" class="text-xs font-bold text-gray-800">Chưa có bài thực hành nào được nộp</p>
               <p id="prog-fb-good-body" class="text-sm text-gray-700 leading-relaxed">—</p>
               <p id="prog-fb-basis" class="hidden text-xs font-medium text-gray-600 pt-2 border-t border-black/10"></p>
+              <div id="prog-cv-copy-wrap" class="hidden pt-1">
+                <button type="button" onclick="copyTaskCvBullet()" id="btn-copy-cv-bullet" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-300 text-[11.5px] font-bold text-emerald-800 cursor-pointer transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span id="lbl-copy-cv-bullet">Copy mô tả đưa vào CV</span>
+                </button>
+              </div>
             </div>
 
             <div id="prog-next-card" class="border border-gray-200 rounded-lg p-4 space-y-1.5 bg-gray-50/60">
@@ -1327,6 +1352,7 @@
     let behaviorLog = { visits: 1, submissions: 0, completedTasks: 0, lastCompletedAt: null };
     let quizWrongAttempt = {};
     let isSubmittingTask = false;
+    let proofFileName = "";
 
     // ================= APP STATE =================
     let currentLang = 'vi';
@@ -2307,7 +2333,7 @@
       ));
 
       return getAllJds().map(jd => {
-        let pct = 0;
+        let pct = 50; // Neutral 50% default when user hasn't taken quiz or filled CV yet
         let matchedStrengths = [];
         let matchedValues = [];
         const matchedSkillsFromCv = [];
@@ -2411,7 +2437,14 @@
         { k: ['dbt', 'data modeling', 'etl', 'elt'], name: 'Data Modeling & dbt' },
         { k: ['c++', 'c/c++', 'embedded', 'nhúng'], name: 'Lập trình C/C++ & Hệ thống nhúng' },
         { k: ['java', 'spring'], name: 'Java & Spring Boot API' },
-        { k: ['node', 'nodejs', 'nestjs'], name: 'Node.js & Backend API' }
+        { k: ['node', 'nodejs', 'nestjs'], name: 'Node.js & Backend API' },
+        { k: ['redis', 'cache', 'kafka', 'rabbitmq'], name: 'Redis Caching & Message Queue' },
+        { k: ['graphql'], name: 'GraphQL API' },
+        { k: ['aws', 'azure', 'gcp', 'cloud'], name: 'Cloud Services (AWS / Azure / GCP)' },
+        { k: ['flutter', 'android', 'ios', 'kotlin', 'swift', 'react native'], name: 'Phát triển ứng dụng Mobile (Flutter / Android / iOS)' },
+        { k: ['jmeter', 'load test', 'performance test'], name: 'Performance Test (JMeter)' },
+        { k: ['unit test', 'jest', 'pytest', 'junit'], name: 'Viết Unit Test tự động' },
+        { k: ['oop', 'mvc', 'solid', 'microservice'], name: 'Kiến trúc phần mềm (OOP / MVC / Clean Code)' }
       ];
 
       const found = [];
@@ -2442,6 +2475,7 @@
       const company = (document.getElementById('cjd-input-company').value || '').trim();
       const domain = document.getElementById('cjd-input-domain').value || 'BE';
       const desc = (document.getElementById('cjd-input-desc').value || '').trim();
+      const extraRaw = (document.getElementById('cjd-input-extra-skills')?.value || '').trim();
       const err = document.getElementById('cjd-error-msg');
 
       if (!title || !company || desc.length < 10) {
@@ -2454,6 +2488,12 @@
       err.classList.add('hidden');
 
       const parsed = parseSkillsFromJdText(desc, domain);
+      const extraSkills = extraRaw.split(/[,;\n]+/).map(s => s.trim()).filter(s => s.length >= 2);
+      extraSkills.forEach(es => {
+        if (!parsed.mustHave.some(x => x.toLowerCase() === es.toLowerCase())) {
+          parsed.mustHave.push(es);
+        }
+      });
       const domainStrengthMap = {
         BE: ['logic', 'system'],
         FE: ['product', 'logic'],
@@ -2486,8 +2526,17 @@
       document.getElementById('cjd-input-title').value = '';
       document.getElementById('cjd-input-company').value = '';
       document.getElementById('cjd-input-desc').value = '';
+      const extraEl = document.getElementById('cjd-input-extra-skills');
+      if (extraEl) extraEl.value = '';
       saveSession();
       renderJdScreen();
+    }
+
+    function goToFreeCareersFromJd() {
+      activeJdContext = null;
+      resetCurrentTaskState();
+      saveSession();
+      showScreen('select');
     }
 
     function deleteCustomJd(jdId) {
@@ -2600,8 +2649,8 @@
         }
       } else {
         reasonLines.push(currentLang === 'jp'
-          ? `まだプロフィール情報が未入力です。3分診断またはミニCVを記入すると適合度(%)が自動算出されます。`
-          : `Chưa có dữ liệu hồ sơ. Hãy làm chẩn đoán 3 phút hoặc điền kỹ năng / dự án trong Mini-CV để hệ thống tính % phù hợp thật.`);
+          ? `まだ診断・ミニCVが未入力のため、全JDを一律50%（基準値）で表示しています。3分診断またはミニCV入力で適合度が精密に算出されます。`
+          : `Chưa làm chẩn đoán hoặc điền Mini-CV nên toàn bộ JD hiển thị mức chuẩn mặc định 50%. Hãy làm chẩn đoán 3 phút hoặc điền Mini-CV để tính % phù hợp riêng cho bạn.`);
       }
 
       document.getElementById('jd-reason-panel').innerHTML = `
@@ -3079,6 +3128,11 @@
       openQuizPhase = null;
       quizFeedbackMsg = "";
       quizWrongAttempt = {};
+      proofFileName = "";
+      const fInput = document.getElementById('task-proof-file');
+      if (fInput) fInput.value = '';
+      const fBadge = document.getElementById('task-proof-file-badge');
+      if (fBadge) fBadge.classList.add('hidden');
     }
 
     function selectCareer(id) {
@@ -4814,14 +4868,35 @@
       renderTaskControlGates();
     }
 
+    function handleProofFileChange(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      proofFileName = file.name;
+      const badge = document.getElementById('task-proof-file-badge');
+      const nameEl = document.getElementById('task-proof-file-name');
+      if (nameEl) nameEl.innerText = proofFileName;
+      if (badge) badge.classList.remove('hidden');
+      renderTaskControlGates();
+    }
+
+    function clearProofFile() {
+      proofFileName = "";
+      const fInput = document.getElementById('task-proof-file');
+      if (fInput) fInput.value = '';
+      const badge = document.getElementById('task-proof-file-badge');
+      if (badge) badge.classList.add('hidden');
+      renderTaskControlGates();
+    }
+
     function getTaskMetrics() {
       const stepsDone = subTaskChecks.flat().filter(Boolean).length; // 0..9
       const notesDone = [0, 1, 2].filter(i => isPhaseNoteValid(i)).length; // 0..3
       const quizPassed = phaseVerified.filter(Boolean).length; // 0..3
       const rawText = (document.getElementById('task-submission-input')?.value || '').trim();
       const hasUrl = /https?:\/\/\S+/i.test(rawText);
-      const proofValid = hasUrl && rawText.length >= 20;
-      // 50 pts = 38 pts subtasks (9) + 12 pts phase evidence notes (3); 30 pts = 3 verified phases (2/2 quiz each); 20 pts = valid final proof link
+      // Flexible 20-pt proof: URL + >=20 chars OR detailed code/note >=60 chars OR attached screenshot
+      const proofValid = (hasUrl && rawText.length >= 20) || (rawText.length >= 60) || !!proofFileName;
+      // 50 pts = 38 pts subtasks (9) + 12 pts phase evidence notes (3); 30 pts = 3 verified phases (2/2 quiz each); 20 pts = flexible proof
       const score = Math.round((stepsDone / 9) * 38 + (notesDone / 3) * 12 + (quizPassed / 3) * 30 + (proofValid ? 20 : 0));
       return { stepsDone, notesDone, quizPassed, proofValid, score };
     }
@@ -4863,7 +4938,7 @@
             <p class="text-sm font-extrabold ${gate2Ok ? 'text-emerald-700' : 'text-gray-900'} mt-0.5">${quizPassed}/3</p>
           </div>
           <div class="p-2 rounded-lg border ${gate3Ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-gray-200'}">
-            <p class="text-[10px] font-bold text-gray-500">${isJp ? 'URL (20)' : 'Link (20đ)'}</p>
+            <p class="text-[10px] font-bold text-gray-500">${isJp ? '証跡 (20)' : 'Minh chứng'}</p>
             <p class="text-sm font-extrabold ${gate3Ok ? 'text-emerald-700' : 'text-amber-600'} mt-0.5">${gate3Ok ? 'OK' : (isJp ? '未' : 'Thiếu')}</p>
           </div>
         </div>
@@ -5142,6 +5217,7 @@
         notesDone,
         quizPassed,
         proofValid,
+        noteSummary: phaseNotes.filter(n => (n || '').trim().length >= 10).slice(-1)[0] || '',
         delta: newScore - prevScore,
         unlockedNext: (score >= 70 || quizPassed === 3)
       };
@@ -5223,6 +5299,7 @@
           ? `まずはミニ課題を提出して進捗を記録しましょう。`
           : `Hoàn thành & nộp nhiệm vụ để hệ thống ghi nhận điểm thật.`;
         fbBasis.classList.add('hidden');
+        document.getElementById('prog-cv-copy-wrap')?.classList.add('hidden');
       } else {
         const ev = lastEvaluation;
         deltaBadge.innerText = (currentLang === 'jp')
@@ -5235,9 +5312,11 @@
           fbCard.className = "border-l-4 border-emerald-500 bg-emerald-50/60 rounded-r-lg p-4 space-y-2";
           fbTitle.className = "text-sm font-extrabold text-emerald-950";
           fbTitle.innerText = (currentLang === 'jp') ? `✓ 達成：${ev.score}/100点` : `✓ Đạt chuẩn · ${ev.score}/100 điểm`;
+          const noteTail = ev.noteSummary ? (currentLang === 'jp' ? `（実績：${ev.noteSummary.slice(0, 60)}）` : ` — Ghi nhận thực hành: "${ev.noteSummary.slice(0, 70)}".`) : '';
           fbBody.innerText = (currentLang === 'jp')
-            ? `${tr(ev.skillName)}をクリア。次の課題が解放されました。`
-            : `Đã hoàn thành "${ev.skillName}". Bài tiếp theo đã mở khóa.`;
+            ? `${tr(ev.skillName)}をクリアし、次課題が解放されました。${noteTail}`
+            : `Hoàn thành "${ev.skillName}" và mở khóa bài tiếp theo.${noteTail}`;
+          document.getElementById('prog-cv-copy-wrap')?.classList.remove('hidden');
         } else {
           fbCard.className = "border-l-4 border-amber-500 bg-amber-50/60 rounded-r-lg p-4 space-y-2";
           fbTitle.className = "text-sm font-extrabold text-amber-950";
@@ -5245,6 +5324,7 @@
           fbBody.innerText = (currentLang === 'jp')
             ? `あと ${70 - ev.score} 点で次課題が解放されます。`
             : `Cần thêm ${70 - ev.score} điểm để mở khóa bài tiếp theo.`;
+          document.getElementById('prog-cv-copy-wrap')?.classList.add('hidden');
         }
 
         fbBasis.classList.remove('hidden');
@@ -5315,6 +5395,26 @@
         ? `<div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md bg-gray-100">訪問 <strong>${behaviorLog.visits || 1}回</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">提出 <strong>${subs}回</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">達成率 <strong>${rate}%</strong></span></div><span>最終: <strong>${lastTime}</strong></span>`
         : `<div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-md bg-gray-100">Phiên học: <strong>${behaviorLog.visits || 1}</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">Lần nộp: <strong>${subs}</strong></span><span class="px-2.5 py-1 rounded-md bg-gray-100">Đạt chuẩn: <strong>${rate}%</strong></span></div><span>Gần nhất: <strong>${lastTime}</strong></span>`;
       lucide.createIcons();
+    }
+
+    function copyTaskCvBullet() {
+      if (!lastEvaluation) return;
+      const ev = lastEvaluation;
+      const skill = tr(ev.skillName);
+      const ctx = ev.jdTitle ? ev.jdTitle : tr(getCareerById(ev.careerId).name);
+      const detail = ev.noteSummary ? ` (${ev.noteSummary})` : '';
+      const bullet = (currentLang === 'jp')
+        ? `・${skill}（${ctx}向け3〜5日実践課題・${ev.score}/100点達成）${detail}`
+        : `• Hoàn thành thực hành ${skill} (${ctx} — đạt ${ev.score}/100 điểm kiểm chứng)${detail}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(bullet).catch(() => {});
+      }
+      const lbl = document.getElementById('lbl-copy-cv-bullet');
+      if (lbl) {
+        const old = lbl.innerText;
+        lbl.innerText = (currentLang === 'jp') ? '✓ CV用文言をコピーしました！' : '✓ Đã copy dòng mô tả CV!';
+        setTimeout(() => { lbl.innerText = old; }, 2200);
+      }
     }
 
     function renderChart() {
@@ -5392,10 +5492,10 @@
         "btn-profile-to-jd": "Lưu hồ sơ & Đối chiếu JD thực tập", "btn-profile-save-only": "Lưu thay đổi", "btn-profile-to-select": "Tự chọn 10 ngành IT",
         "kicker-jd": "Bước 1 / 4 · Đối chiếu JD", "kicker-select": "Bước 2 / 4 · Lộ trình & Thời gian", "kicker-task": "Bước 3 / 4 · Thực hành 3–5 ngày", "kicker-progress": "Bước 4 / 4 · Tiến độ & Mở khóa",
         "jd-title": "Ma trận độ phù hợp JD thực tập IT", "jd-sub": "Chọn 1 vị trí bên trái để xem lý do khớp & kỹ năng thiếu, hoặc dán JD công ty bạn sắp ứng tuyển.",
-        "btn-toggle-custom-jd": "＋ Nhập JD công ty muốn ứng tuyển", "btn-jd-profile": "Hồ sơ cá nhân / CV",
+        "btn-toggle-custom-jd": "＋ Nhập JD công ty muốn ứng tuyển", "btn-jd-profile": "Hồ sơ cá nhân / CV", "btn-jd-to-10-careers": "Chọn tự do 10 ngành IT →",
         "cjd-heading": "Phân tích JD công ty bạn sắp ứng tuyển / phỏng vấn", "cjd-sub": "Dán mô tả yêu cầu JD thật — Aura sẽ tự trích xuất kỹ năng, đối chiếu với Mini-CV của bạn và lập lộ trình ôn gấp 3–5 ngày.",
         "btn-cjd-sample": "Dán mẫu JD thực tế", "cjd-lbl-title": "Tên vị trí ứng tuyển *", "cjd-lbl-company": "Tên công ty *", "cjd-lbl-domain": "Mảng công việc",
-        "cjd-lbl-desc": "Mô tả công việc & Yêu cầu kỹ năng (dán trực tiếp từ tin tuyển dụng) *", "btn-cjd-cancel": "Đóng", "btn-cjd-submit": "Phân tích & Đối chiếu với CV ngay →", "jd-leg-high": "Nên nộp (≥75%)", "jd-leg-mid": "Cân nhắc (50–74%)", "jd-leg-low": "Bỏ qua (<50%)",
+        "cjd-lbl-desc": "Mô tả công việc & Yêu cầu kỹ năng (dán trực tiếp từ tin tuyển dụng) *", "cjd-lbl-extra": "Bổ sung kỹ năng yêu cầu (tùy chọn — cách nhau bằng dấu phẩy nếu sợ sót từ viết tắt)", "btn-cjd-cancel": "Đóng", "btn-cjd-submit": "Phân tích & Đối chiếu với CV ngay →", "jd-leg-high": "Nên nộp (≥75%)", "jd-leg-mid": "Cân nhắc (50–74%)", "jd-leg-low": "Bỏ qua (<50%)",
         "select-jd-tag": "Lộ trình theo JD đang ứng tuyển", "btn-back-jd-matrix": "Đổi JD khác", "btn-clear-jd-ctx": "Học tự do 10 ngành", "select-jd-missing-lbl": "Kỹ năng bắt buộc đang thiếu từ JD (chọn kỹ năng để tạo nhiệm vụ 3–5 ngày):",
         "select-title": "Mục tiêu & Thời gian học", "select-lbl-goal": "Chọn mục tiêu nghề nghiệp IT (10 ngành)", "btn-retake-survey": "Làm lại chẩn đoán 3 phút",
         "select-lbl-skill": "Kỹ năng ưu tiên học trước", "select-lbl-time": "Thời gian rảnh mỗi tuần",
@@ -5405,7 +5505,7 @@
         "rhythm-heading": "90p/ngày:", "rhythm-sub": "",
         "task-top-back-lbl": "Quay lại Lộ trình", "mb-lbl-scenario": "Đề bài:", "mb-lbl-output": "Đầu ra bắt buộc", "mb-lbl-criteria": "Điều kiện đạt (≥ 70/100)", "btn-toggle-mb": "Xem đầu ra ▾", "rhythm-p1": "Thực hành", "rhythm-p2": "Check", "rhythm-p3": "Sửa lỗi",
         "task-steps-heading": "Checklist 3 giai đoạn", "task-steps-hint": "Làm lần lượt 1 → 2 → 3",
-        "task-submit-heading": "Nộp kết quả", "task-submit-lbl": "Link sản phẩm & Ghi chú", "btn-fill-task-sample": "Điền mẫu",
+        "task-submit-heading": "Nộp kết quả", "task-submit-lbl": "Link sản phẩm HOẶC dán đoạn code / ghi chú chi tiết (≥ 60 ký tự)", "lbl-upload-proof": "Hoặc chọn ảnh chụp kết quả", "lbl-copy-cv-bullet": "Copy mô tả đưa vào CV", "btn-fill-task-sample": "Điền mẫu",
         "task-feeling-lbl": "Mức độ nắm bài", "feel-1": "Cần ôn thêm", "feel-2": "Đã hiểu rõ ✓", "feel-3": "Rất tự tin",
         "btn-submit-task": "Nộp kết quả", "btn-task-back-select": "Đổi mục tiêu / thời gian",
         "prog-core-tag": "Hôm qua vs. Hôm nay · Không bảng xếp hạng", "prog-chart-title": "Tiến độ cá nhân",
@@ -5442,10 +5542,10 @@
         "btn-profile-to-jd": "保存してJD適合診断へ進む", "btn-profile-save-only": "変更を保存", "btn-profile-to-select": "10職種から自由に選ぶ",
         "kicker-jd": "ステップ 1 / 4 · JD適合診断", "kicker-select": "ステップ 2 / 4 · ロードマップ・時間", "kicker-task": "ステップ 3 / 4 · 3〜5日実践課題", "kicker-progress": "ステップ 4 / 4 · 進捗・アンロック",
         "jd-title": "ITインターンJD適合度マトリクス", "jd-sub": "左の一覧からJDを選ぶと適合理由と不足スキルが表示されます。応募予定企業のJD貼り付けも可能です。",
-        "btn-toggle-custom-jd": "＋ 応募予定企業のJDを入力", "btn-jd-profile": "プロフィール / CV",
+        "btn-toggle-custom-jd": "＋ 応募予定企業のJDを入力", "btn-jd-profile": "プロフィール / CV", "btn-jd-to-10-careers": "10職種から自由に選ぶ →",
         "cjd-heading": "応募・面接予定企業のJDを分析", "cjd-sub": "実際の求人要件を貼り付けると、保有スキルと照合して3〜5日の対策ロードマップを作成できます。",
         "btn-cjd-sample": "サンプルJDを入力", "cjd-lbl-title": "応募職種名 *", "cjd-lbl-company": "企業名 *", "cjd-lbl-domain": "分野",
-        "cjd-lbl-desc": "仕事内容・必須スキル要件（求人票から貼り付け） *", "btn-cjd-cancel": "閉じる", "btn-cjd-submit": "CVと照合して分析する →", "jd-leg-high": "応募推奨 (≥75%)", "jd-leg-mid": "検討 (50–74%)", "jd-leg-low": "見送り (<50%)",
+        "cjd-lbl-desc": "仕事内容・必須スキル要件（求人票から貼り付け） *", "cjd-lbl-extra": "追加スキルタグ（任意・カンマ区切り）", "btn-cjd-cancel": "閉じる", "btn-cjd-submit": "CVと照合して分析する →", "jd-leg-high": "応募推奨 (≥75%)", "jd-leg-mid": "検討 (50–74%)", "jd-leg-low": "見送り (<50%)",
         "select-jd-tag": "選択中のJD向けロードマップ", "btn-back-jd-matrix": "別のJDを選ぶ", "btn-clear-jd-ctx": "10職種から自由選択", "select-jd-missing-lbl": "JDから抽出された不足必須スキル（選択して3〜5日課題を開始）：",
         "select-title": "目標・学習時間の選択", "select-lbl-goal": "目指すIT職種を選択（全10職種）", "btn-retake-survey": "3分診断をやり直す",
         "select-lbl-skill": "優先して学ぶスキル", "select-lbl-time": "1週間の学習可能時間",
@@ -5455,7 +5555,7 @@
         "rhythm-heading": "1日90分:", "rhythm-sub": "",
         "task-top-back-lbl": "ロードマップへ戻る", "mb-lbl-scenario": "課題:", "mb-lbl-output": "必須成果物", "mb-lbl-criteria": "達成基準 (70点以上)", "btn-toggle-mb": "詳細を見る ▾", "rhythm-p1": "実践", "rhythm-p2": "Check", "rhythm-p3": "修正",
         "task-steps-heading": "3段階チェックリスト", "task-steps-hint": "1 → 2 → 3 の順に完了",
-        "task-submit-heading": "結果の提出", "task-submit-lbl": "成果物URL・メモ", "btn-fill-task-sample": "サンプル入力",
+        "task-submit-heading": "結果の提出", "task-submit-lbl": "成果物URL または コード・詳細メモ（60文字以上）", "lbl-upload-proof": "またはスクリーンショットを添付", "lbl-copy-cv-bullet": "CV用の実績文をコピー", "btn-fill-task-sample": "サンプル入力",
         "task-feeling-lbl": "理解度", "feel-1": "要復習", "feel-2": "理解できた ✓", "feel-3": "自信あり",
         "btn-submit-task": "課題を提出する", "btn-task-back-select": "目標・時間を変更",
         "prog-core-tag": "昨日 vs 今日 · ランキング非表示", "prog-chart-title": "個人の進捗",
@@ -5497,6 +5597,7 @@
           "cjd-input-title": "VD: Backend Python Intern",
           "cjd-input-company": "VD: FPT Software / VNG",
           "cjd-input-desc": "VD: Yêu cầu nắm vững Python, REST API, SQL/PostgreSQL, Git. Biết Docker, Unit Test hoặc OWASP là lợi thế...",
+          "cjd-input-extra-skills": "VD: Redis, GraphQL, Spring Security, Unit Test...",
           "select-career-search": "Tìm trong 10 ngành IT..."
         },
         jp: {
@@ -5513,6 +5614,7 @@
           "cjd-input-title": "例: Backend Python インターン",
           "cjd-input-company": "例: FPT Software / VNG",
           "cjd-input-desc": "例: 必須スキル：Python、REST API、SQL/PostgreSQL、Git。DockerやOWASP知識があれば尚可...",
+          "cjd-input-extra-skills": "例: Redis, GraphQL, Spring Security, Unit Test...",
           "select-career-search": "10種類のIT職種から検索..."
         }
       };
