@@ -3553,12 +3553,12 @@
         sl.rightNodes.forEach(drawSkillNode);
       });
 
-      // Active Skill 3-Stage Mini Strip right under Mindmap
+      // Active Skill 3-Stage Mini Strip right under Mindmap (clickable for any unlocked phase)
       const subStrip = `
         <div class="rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-bold text-indigo-950">${isJp ? '現在選択中のスキル：' : 'Vị trí đang học:'} <span class="text-indigo-700">${tr(activeSkillName)}</span></span>
-            <span class="text-[11px] text-indigo-700 font-semibold">${isJp ? '3段階ミニ課題の進捗' : '3 chặng nhỏ trong nhiệm vụ'}</span>
+            <span class="text-[11px] text-indigo-700 font-semibold">${isJp ? '進行中の段階をクリックして続行 →' : 'Bấm giai đoạn đang mở để làm tiếp →'}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             ${phases.map((ph, pIdx) => {
@@ -3566,10 +3566,10 @@
               const verified = !!phaseVerified[pIdx];
               const unlocked = isPhaseUnlocked(pIdx);
               return `
-                <div class="px-3 py-2 rounded-lg border text-[11.5px] flex items-center justify-between gap-2 ${verified ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : (unlocked ? 'bg-white border-indigo-200 text-indigo-950 font-semibold' : 'bg-gray-50 border-gray-200 text-gray-400')}">
+                <button type="button" ${unlocked ? `onclick="openTaskAtPhase(${pIdx})"` : 'disabled'} class="w-full text-left px-3 py-2 rounded-lg border text-[11.5px] flex items-center justify-between gap-2 transition-all ${verified ? 'bg-emerald-50 border-emerald-200 hover:border-emerald-400 text-emerald-900 cursor-pointer' : (unlocked ? 'bg-white border-indigo-300 hover:border-indigo-500 hover:bg-indigo-50/60 text-indigo-950 font-semibold cursor-pointer shadow-2xs' : 'bg-gray-50 border-gray-200 text-gray-400 cursor-not-allowed')}">
                   <span class="truncate">${verified ? '✓ ' : (!unlocked ? '🔒 ' : '')}${isJp ? ('段階' + (pIdx + 1)) : ('Giai đoạn ' + (pIdx + 1))}</span>
-                  <span class="text-[10.5px] shrink-0">${subDone}/3</span>
-                </div>
+                  <span class="text-[10.5px] shrink-0">${subDone}/3${unlocked && !verified ? ' →' : ''}</span>
+                </button>
               `;
             }).join('')}
           </div>
@@ -5127,7 +5127,7 @@
         const noteLen = (phaseNotes[pIdx] || '').trim().length;
 
         return `
-          <div class="${unlocked ? 'bg-white' : 'bg-gray-50/70 opacity-75'}">
+          <div id="task-phase-card-${pIdx}" class="${unlocked ? 'bg-white' : 'bg-gray-50/70 opacity-75'}">
             <!-- Phase Header -->
             <div onclick="togglePhaseAccordion(${pIdx})" class="px-5 py-4 flex items-center justify-between gap-3 ${unlocked ? 'cursor-pointer hover:bg-gray-50/80' : 'cursor-not-allowed'} transition-colors">
               <div class="flex items-center gap-3 min-w-0">
@@ -5215,6 +5215,18 @@
         `;
       }).join('');
       renderTaskControlGates();
+    }
+
+    function openTaskAtPhase(pIdx) {
+      if (!isPhaseUnlocked(pIdx)) return;
+      openPhaseIdx = pIdx;
+      openQuizPhase = null;
+      if (currentUser) saveSession();
+      showScreen('task');
+      setTimeout(() => {
+        const el = document.getElementById('task-phase-card-' + pIdx);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
     }
 
     function togglePhaseAccordion(pIdx) {
